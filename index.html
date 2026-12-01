@@ -1,0 +1,1729 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090e0b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>MY FOOTBALL JOURNEY — V3 PRO</title>
+<style>
+:root{
+  --bg:#090e0b;--panel:#121a15;--panel2:#18241d;--panel3:#1f2e25;--line:#28392f;
+  --text:#f3f7f4;--muted:#96a89c;--emerald:#10b981;--lime:#b8f36b;--lime2:#d9ff9e;
+  --amber:#fbbf24;--red:#f87171;--blue:#60a5fa;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:radial-gradient(circle at top right,#14241a,#090e0b 60%);color:var(--text);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding-bottom:98px}
+header{position:sticky;top:0;z-index:20;background:rgba(9,14,11,.94);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);padding:14px 18px}
+.header-inner{max-width:980px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-size:11px;letter-spacing:2.8px;color:var(--lime);font-weight:800;text-transform:uppercase}
+.title-main{font-size:20px;font-weight:800;margin:2px 0}
+.sub{font-size:12px;color:var(--muted)}
+.status-chip{background:rgba(16,185,129,.15);border:1px solid rgba(16,185,129,.4);color:#6ee7b7;padding:6px 12px;border-radius:99px;font-size:12px;font-weight:700}
+main{max-width:980px;margin:0 auto;padding:16px}
+.page{display:none}
+.page.active{display:block;animation:fade .2s ease}
+@keyframes fade{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media(max-width:740px){.grid-4{grid-template-columns:repeat(2,1fr)}.grid-3,.grid-2{grid-template-columns:1fr}}
+.card{background:linear-gradient(155deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:0 8px 24px rgba(0,0,0,.22)}
+.metric{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:13px}
+.metric small{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.8px;display:block}
+.metric strong{font-size:21px;font-weight:800;display:block;margin:4px 0;color:var(--text)}
+.metric span{font-size:11px;color:var(--muted)}
+.section-title{font-size:18px;font-weight:800;margin:12px 0 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.wrap{flex-wrap:wrap}
+.pill{border-radius:99px;background:var(--panel3);border:1px solid var(--line);color:var(--lime2);font-size:11px;padding:4px 10px;font-weight:600;white-space:nowrap}
+.pill.warn{background:rgba(251,191,36,.15);border-color:rgba(251,191,36,.4);color:var(--amber)}
+.pill.danger{background:rgba(248,113,113,.15);border-color:rgba(248,113,113,.4);color:var(--red)}
+.pill.ok{background:rgba(16,185,129,.15);border-color:rgba(16,185,129,.4);color:#6ee7b7}
+.pill.blue{background:rgba(96,165,250,.15);border-color:rgba(96,165,250,.4);color:#93c5fd}
+.btn{border:0;border-radius:12px;background:var(--lime);color:#0d1a0a;font-weight:800;padding:10px 14px;cursor:pointer;font-size:13px;transition:.15s;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn:active{transform:scale(.98)}
+.btn.secondary{background:var(--panel3);color:var(--text);border:1px solid var(--line)}
+.btn.ghost{background:transparent;color:var(--lime);border:1px solid var(--line);padding:6px 10px;font-size:12px}
+.btn.danger{background:rgba(248,113,113,.18);color:#fecaca;border:1px solid rgba(248,113,113,.4)}
+.btn.sm{padding:6px 10px;font-size:12px;border-radius:9px}
+input,select,textarea{width:100%;background:#0c130f;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:9px 11px;font:inherit;margin:4px 0 10px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--lime)}
+label{font-size:12px;color:var(--muted);display:block;margin-top:4px}
+.bar{height:8px;background:#233229;border-radius:99px;overflow:hidden;margin:8px 0}
+.bar span{display:block;height:100%;background:linear-gradient(90deg,var(--emerald),var(--lime));border-radius:99px;transition:width .3s}
+.bar.blue span{background:linear-gradient(90deg,#2563eb,#60a5fa)}
+.notice{font-size:12.5px;color:#d6e3da;background:rgba(251,191,36,.09);border:1px solid rgba(251,191,36,.3);border-radius:13px;padding:12px;margin:10px 0}
+.notice.info{background:rgba(16,185,129,.08);border-color:rgba(16,185,129,.28)}
+.quote-box{background:linear-gradient(135deg,#17291e,#101914);border:1px solid #2e4a38;border-radius:16px;padding:14px;margin-bottom:14px}
+.quote-en{font-size:15px;font-weight:700;color:var(--lime2);font-style:italic}
+.quote-ru{font-size:13px;color:var(--muted);margin-top:4px}
+.day-strip{display:flex;gap:7px;overflow-x:auto;padding-bottom:8px;margin-bottom:10px}
+.day-btn{min-width:82px;background:var(--panel);border:1px solid var(--line);border-radius:13px;color:var(--text);padding:8px 6px;cursor:pointer;text-align:center;flex-shrink:0}
+.day-btn.active{border-color:var(--lime);background:var(--panel3);color:var(--lime2)}
+.day-btn small{display:block;font-size:10px;color:var(--muted)}
+.subtabs{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.subtab{background:var(--panel);border:1px solid var(--line);color:var(--muted);padding:7px 12px;border-radius:10px;cursor:pointer;font-size:12px;font-weight:700}
+.subtab.active{background:var(--lime);color:#0b1708;border-color:var(--lime)}
+.ex-card{background:#0f1612;border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+.set-row{display:grid;grid-template-columns:54px 1fr 1fr 1fr 36px 32px;gap:6px;align-items:center;margin-top:6px}
+.set-row input[type=number]{margin:0;padding:6px;text-align:center;font-size:13px}
+.check{width:20px;height:20px;accent-color:var(--lime);cursor:pointer}
+.meal-card{background:#0f1612;border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:12px}
+.meal-head{display:flex;gap:12px;padding:12px;align-items:center}
+.meal-img{width:88px;height:88px;border-radius:12px;object-fit:cover;flex-shrink:0;border:1px solid var(--line);background:#18241d}
+.meal-body{padding:0 12px 12px}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:8px}
+.cal-cell{min-height:68px;background:#0e1511;border:1px solid var(--line);border-radius:10px;padding:5px;font-size:11px;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between}
+.cal-cell.selected{background:var(--panel3);border-color:var(--emerald)}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:2px}
+nav.tabs{position:fixed;bottom:0;left:0;right:0;z-index:30;background:rgba(11,17,13,.97);backdrop-filter:blur(16px);border-top:1px solid var(--line);display:flex;overflow-x:auto;padding:7px 4px calc(7px + env(safe-area-inset-bottom))}
+nav.tabs button{flex:1;min-width:60px;background:none;border:0;color:var(--muted);font-size:10px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;padding:4px 2px}
+nav.tabs button b{font-size:16px}
+nav.tabs button.active{color:var(--lime)}
+canvas{width:100%;height:195px;background:#0c130f;border-radius:12px;border:1px solid var(--line)}
+.small{font-size:12px}.muted{color:var(--muted)}
+details summary{cursor:pointer;color:var(--lime);font-size:12px;font-weight:700;margin-top:6px}
+.toast{position:fixed;top:74px;right:16px;z-index:50;background:#192c21;border:1px solid var(--lime);color:var(--lime2);padding:10px 14px;border-radius:12px;font-size:12.5px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.45);display:none}
+.photo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-top:10px}
+.photo-item{background:#0f1612;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.photo-item img{width:100%;height:120px;object-fit:cover;display:block}
+</style>
+</head>
+<body>
+<div class="toast" id="toastBox"></div>
+<header>
+  <div class="header-inner">
+    <div>
+      <div class="brand">MY FOOTBALL JOURNEY · V3 PRO</div>
+      <div class="title-main" id="greetingTitle">Привет, чемпионка! ⚽</div>
+      <div class="sub" id="todayHeader">Вторник, 1 декабря 2026 г. · Неделя 30.11 – 06.12</div>
+    </div>
+    <div class="status-chip">ACL · ~7 мес. · Осторожная прогрессия</div>
+  </div>
+</header>
+
+<main>
+  <!-- 1. DASHBOARD -->
+  <section id="page-dashboard" class="page active">
+    <div class="quote-box">
+      <div class="row">
+        <span class="pill">Motivational Quote of the Day</span>
+        <button class="btn ghost" id="btnNextQuote">Следующая ↻</button>
+      </div>
+      <div class="quote-en" id="quoteEn" style="margin-top:8px"></div>
+      <div class="quote-ru" id="quoteRu"></div>
+    </div>
+
+    <div class="grid-4">
+      <div class="metric">
+        <small>Текущий вес</small>
+        <strong id="dashWeight">68.6 кг</strong>
+        <span id="dashWeightTrend">Набор мышечной массы</span>
+      </div>
+      <div class="metric">
+        <small>Тренировки недели</small>
+        <strong id="dashWorkouts">0 / 3</strong>
+        <span>План 30.11–06.12</span>
+      </div>
+      <div class="metric">
+        <small>Восстановление (ACL)</small>
+        <strong id="dashRecovery">Зелёный</strong>
+        <span id="dashKneeNote">Колено: спокойно</span>
+      </div>
+      <div class="metric">
+        <small>Питание (выбр. день)</small>
+        <strong id="dashNutrition">0 / 4</strong>
+        <span id="dashMacros">0 ккал · 0 г белка</span>
+      </div>
+    </div>
+
+    <!-- Гидратация на Dashboard -->
+    <div class="card" style="margin-top:14px">
+      <div class="row wrap">
+        <div>
+          <b>💧 Трекер гидратации (вода за день)</b>
+          <div class="small muted" id="waterLabel">Выпито: 0 / 2500 мл (0%)</div>
+        </div>
+        <div class="row wrap">
+          <button class="btn sm" id="btnWaterPlus250">+250 мл</button>
+          <button class="btn sm secondary" id="btnWaterPlus500">+500 мл</button>
+          <button class="btn sm secondary" id="btnWaterMinus250">-250 мл</button>
+          <button class="btn sm ghost" id="btnWaterReset">Сброс</button>
+        </div>
+      </div>
+      <div class="bar blue"><span id="waterBar" style="width:0%"></span></div>
+    </div>
+
+    <div class="card">
+      <div class="row">
+        <b>Общий прогресс дня (тренировка + питание + вода)</b>
+        <span class="pill" id="dashDayPct">0%</span>
+      </div>
+      <div class="bar"><span id="dashDayBar" style="width:0%"></span></div>
+      <div class="grid-2" style="margin-top:10px">
+        <div class="ex-card" style="margin:0">
+          <div class="small muted">Today’s / Selected Training</div>
+          <b id="dashTodayWorkout" style="display:block;margin:4px 0"></b>
+          <button class="btn sm" id="btnGoTrain">Открыть тренировку</button>
+        </div>
+        <div class="ex-card" style="margin:0">
+          <div class="small muted">Today’s Nutrition (4 приёма)</div>
+          <b id="dashTodayMeals" style="display:block;margin:4px 0"></b>
+          <button class="btn sm secondary" id="btnGoNut">Открыть меню</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <b>Быстрые действия и экспорт недели</b>
+      <div class="grid-2" style="margin-top:8px">
+        <button class="btn" id="btnGoRec">♡ Отметить колено и сон</button>
+        <button class="btn secondary" id="btnGoProg">↗ Записать вес / PR</button>
+        <button class="btn secondary" id="btnGoRev">▤ Воскресный отчёт и Архив</button>
+        <button class="btn secondary" id="btnDashBackup">⬇ Скачать бэкап (JSON)</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. TRAINING & FOOTBALL -->
+  <section id="page-training" class="page">
+    <div class="section-title">
+      <span>Тренировки и Футбол</span>
+      <span class="pill">30 ноя – 6 дек 2026</span>
+    </div>
+
+    <div class="subtabs">
+      <button class="subtab active" id="st-gym">🏋️ Зал и расписание</button>
+      <button class="subtab" id="st-football">⚽ Футбол / Бег / Скорость</button>
+      <button class="subtab" id="st-history">📜 История тренировок</button>
+    </div>
+
+    <div class="card">
+      <div class="row wrap">
+        <div>
+          <b>Таймер отдыха между подходами</b>
+          <div class="small muted" id="timerStatus">Готов к запуску</div>
+        </div>
+        <div style="font-size:24px;font-weight:800;color:var(--lime)" id="timerDisplay">01:30</div>
+        <div class="row wrap">
+          <button class="btn sm secondary" id="t60">60с</button>
+          <button class="btn sm secondary" id="t90">90с</button>
+          <button class="btn sm secondary" id="t120">120с</button>
+          <button class="btn sm danger" id="tStop">Стоп</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="train-gym-view">
+      <div class="day-strip" id="trainDayStrip"></div>
+      <div class="notice">
+        <b>Протокол безопасности ACL (~7 мес.):</b> Старт программы зала с 01.12 (верх тела A/B). Четверг (ноги) — <b>условно</b>, только при разрешении врача, без боли, отёка и без максимальных тестов.
+      </div>
+      <div class="card" id="workoutEditorCard"></div>
+    </div>
+
+    <div id="train-football-view" style="display:none">
+      <div class="card">
+        <b>Добавить футбольную / беговую / техническую сессию</b>
+        <div class="grid-2">
+          <div>
+            <label>Тип сессии</label>
+            <select id="fbType">
+              <option>Индивидуальная техническая работа</option>
+              <option>Командная тренировка (без жёстких стыков)</option>
+              <option>Лёгкий бег (по разрешению врача)</option>
+              <option>Скоростная работа / ускорения (только при допуске)</option>
+              <option>Восстановительная подвижность</option>
+            </select>
+          </div>
+          <div>
+            <label>Дата</label>
+            <input type="date" id="fbDate" value="2026-12-01">
+          </div>
+          <div>
+            <label>Длительность (мин)</label>
+            <input type="number" id="fbDur" value="45">
+          </div>
+          <div>
+            <label>Дистанция (км, если известна)</label>
+            <input type="number" step="0.1" id="fbDist" placeholder="Например, 3.5">
+          </div>
+          <div>
+            <label>Session RPE (1–10)</label>
+            <input type="number" min="1" max="10" id="fbRpe" value="5">
+          </div>
+          <div>
+            <label>Восстановление / реакция колена после</label>
+            <select id="fbKnee">
+              <option>Спокойно, без боли и отёка</option>
+              <option>Лёгкий дискомфорт (наблюдение)</option>
+              <option>Боль / отёк / нестабильность (стоп-сигнал)</option>
+            </select>
+          </div>
+        </div>
+        <label>Заметки по сессии</label>
+        <input id="fbNotes" placeholder="Пасы, работа с мячом, самочувствие...">
+        <button class="btn" id="btnSaveFb">Сохранить футбольную сессию</button>
+      </div>
+      <div class="card">
+        <b>Журнал футбольных и беговых нагрузок</b>
+        <div id="footballList" class="small muted" style="margin-top:8px"></div>
+      </div>
+    </div>
+
+    <div id="train-history-view" style="display:none">
+      <div class="card">
+        <b>Сохранённые силовые тренировки и сравнение объёма</b>
+        <div id="workoutHistoryList" style="margin-top:8px"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. NUTRITION -->
+  <section id="page-nutrition" class="page">
+    <div class="section-title">
+      <span>Питание · Набор массы</span>
+      <span class="pill">Без рыбы · Индейка + Овсянка</span>
+    </div>
+
+    <div class="subtabs">
+      <button class="subtab active" id="sn-menu">🍽 Меню 7 дней (28 блюд)</button>
+      <button class="subtab" id="sn-calc">⚖️ Калькулятор КБЖУ по граммам</button>
+      <button class="subtab" id="sn-shop">🛒 Список покупок на неделю</button>
+    </div>
+
+    <div class="card">
+      <div class="row wrap">
+        <div>
+          <b>Итого за выбранный день</b>
+          <div class="small muted">Ориентир: 2500–2600 ккал · Белок 115–140 г · 4 приёма</div>
+        </div>
+        <span class="pill ok" id="nutDaySummary">0 ккал · Б 0г · Ж 0г · У 0г</span>
+      </div>
+      <div class="bar"><span id="nutProgressBar" style="width:0%"></span></div>
+    </div>
+
+    <div id="nut-menu-view">
+      <div class="day-strip" id="nutDayStrip"></div>
+      <div id="mealsContainer"></div>
+    </div>
+
+    <div id="nut-calc-view" style="display:none">
+      <div class="card">
+        <b>Калькулятор КБЖУ по граммам и продуктам (твоя продуктовая корзина)</b>
+        <p class="small muted">Выбери продукт, укажи точный вес в граммах и собери свой приём пищи или добавь его в текущий день.</p>
+        <div class="grid-3">
+          <div>
+            <label>Продукт</label>
+            <select id="calcProd"></select>
+          </div>
+          <div>
+            <label>Вес (граммы)</label>
+            <input type="number" id="calcGrams" value="150" min="1">
+          </div>
+          <div style="display:flex;align-items:flex-end">
+            <button class="btn" id="btnCalcAdd" style="width:100%;margin-bottom:10px">+ Добавить в список</button>
+          </div>
+        </div>
+        <div id="calcItemsList"></div>
+        <div class="ex-card" style="margin-top:10px">
+          <div class="row wrap">
+            <b id="calcTotalLine">Итого порция: 0 ккал · Б 0 г · Ж 0 г · У 0 г</b>
+            <button class="btn sm secondary" id="btnCalcClear">Очистить калькулятор</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="nut-shop-view" style="display:none">
+      <div class="card">
+        <div class="row wrap">
+          <b>Автоматический список покупок (30.11–06.12)</b>
+          <button class="btn sm secondary" id="btnCopyShop">Скопировать список</button>
+        </div>
+        <p class="small muted">Сформировано по всем 28 блюдам недели. Красная рыба исключена, курица заменена на грудку индейки, добавлена овсянка (без гречки).</p>
+        <div id="shoppingListContainer"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. CALENDAR -->
+  <section id="page-calendar" class="page">
+    <div class="section-title">
+      <span>Календарь тренировок и дня</span>
+      <div class="row">
+        <button class="btn sm secondary" id="btnPrevMonth">◀</button>
+        <b id="calMonthLabel">Декабрь 2026</b>
+        <button class="btn sm secondary" id="btnNextMonth">▶</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="cal-grid" style="text-align:center;font-weight:700;color:var(--muted);margin-bottom:4px">
+        <div>Пн</div><div>Вт</div><div>Ср</div><div>Чт</div><div>Пт</div><div>Сб</div><div>Вс</div>
+      </div>
+      <div class="cal-grid" id="calendarGrid"></div>
+    </div>
+    <div class="card" id="calDayDetail"></div>
+  </section>
+
+  <!-- 5. PROGRESS & PR -->
+  <section id="page-progress" class="page">
+    <div class="section-title">
+      <span>Прогресс, Аналитика, PR и Фото</span>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <b>Записать вес тела</b>
+        <div class="grid-2">
+          <div><label>Вес (кг)</label><input type="number" step="0.1" id="wVal" placeholder="68.8"></div>
+          <div><label>Дата</label><input type="date" id="wDate" value="2026-12-01"></div>
+        </div>
+        <button class="btn" id="btnSaveWeight">Сохранить вес</button>
+      </div>
+      <div class="card">
+        <b>Общая статистика недели</b>
+        <div id="analyticsSummary" class="small" style="margin-top:8px"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <b>График веса (Weight tracker)</b>
+      <canvas id="weightCanvas" width="760" height="210" style="margin-top:8px"></canvas>
+      <div id="weightHistoryList" class="small muted" style="margin-top:8px"></div>
+    </div>
+
+    <div class="card">
+      <b>Аналитика тренировочной нагрузки (Тоннаж по дням недели)</b>
+      <canvas id="loadCanvas" width="760" height="210" style="margin-top:8px"></canvas>
+    </div>
+
+    <div class="card">
+      <div class="row wrap">
+        <b>Личные рекорды (PR) — обновляются автоматически</b>
+        <span class="pill">Без опасных 1ПМ тестов после ACL</span>
+      </div>
+      <div id="prTable" style="margin-top:10px"></div>
+    </div>
+
+    <div class="card">
+      <div class="row wrap">
+        <b>📸 Фото прогресса и заметки формы</b>
+        <label class="btn sm" style="margin:0;cursor:pointer">+ Добавить фото прогресса
+          <input type="file" accept="image/*" id="progressPhotoInput" style="display:none">
+        </label>
+      </div>
+      <input id="progressPhotoNote" placeholder="Заметка к фото (например: старт декабря, 68.6 кг)..." style="margin-top:8px">
+      <div id="progressPhotosGrid" class="photo-grid"></div>
+    </div>
+  </section>
+
+  <!-- 6. RECOVERY -->
+  <section id="page-recovery" class="page">
+    <div class="section-title">
+      <span>Восстановление и контроль ACL</span>
+      <span class="pill ok" id="recStatusPill">Статус: Зелёный · Хорошо</span>
+    </div>
+    <div class="notice info">
+      Индикатор помогает отслеживать переносимость нагрузки после пластики ПКС (ACL), но не заменяет осмотр врача или реабилитолога. При боли, отёке или нестабильности снизьте нагрузку и обратитесь к специалисту.
+    </div>
+    <div class="card">
+      <div class="grid-2">
+        <div><label>Дата</label><input type="date" id="recDate" value="2026-12-01"></div>
+        <div><label>Сон (часов)</label><input type="number" step="0.5" id="recSleep" value="8"></div>
+        <div><label>Энергия (1–10)</label><input type="number" min="1" max="10" id="recEnergy" value="8"></div>
+        <div><label>Усталость (1–10)</label><input type="number" min="1" max="10" id="recFatigue" value="3"></div>
+        <div><label>Крепатура мышц (1–10)</label><input type="number" min="1" max="10" id="recSore" value="3"></div>
+        <div><label>Боль в левом колене (0–10)</label><input type="number" min="0" max="10" id="recPain" value="0"></div>
+        <div>
+          <label>Отёк колена</label>
+          <select id="recSwell"><option value="Нет">Нет</option><option value="Да">Да</option></select>
+        </div>
+        <div>
+          <label>Стабильность колена</label>
+          <select id="recStab">
+            <option value="Стабильно">Стабильно / уверенно</option>
+            <option value="Лёгкая неуверенность">Лёгкая неуверенность</option>
+            <option value="Нестабильность">Ощущение нестабильности</option>
+          </select>
+        </div>
+      </div>
+      <label>Заметки о самочувствии</label>
+      <input id="recNotes" placeholder="Реакция после зала, утренняя скованность, заключение врача...">
+      <button class="btn" id="btnSaveRec">Сохранить запись восстановления</button>
+    </div>
+    <div class="card">
+      <b>История восстановления</b>
+      <div id="recoveryHistoryList" class="small" style="margin-top:8px"></div>
+    </div>
+  </section>
+
+  <!-- 7. WEEKLY REVIEW & ARCHIVE -->
+  <section id="page-review" class="page">
+    <div class="section-title">
+      <span>Воскресный отчёт и Архив</span>
+    </div>
+    <div class="card">
+      <b>Еженедельный обзор (Weekly Review)</b>
+      <p class="small muted">Нажмите «1. Сгенерировать сводку недели», заполните рефлексию и сохраните неделю в архив или скопируйте текст отчёта.</p>
+      <div class="grid-2">
+        <div><label>Главная победа недели (Biggest win)</label><input id="revWin" placeholder="Выполнила план без боли в колене..."></div>
+        <div><label>Что улучшилось (What improved)</label><input id="revImp" placeholder="Техника жима, стабильность питания..."></div>
+        <div><label>Что было сложным (What challenged me)</label><input id="revChal" placeholder="Сон, терпение в восстановлении..."></div>
+        <div><label>Что я поняла (What I learned)</label><input id="revLearn" placeholder="Важность контроля объёма и сна..."></div>
+        <div><label>Что нужно улучшить (What I need to improve)</label><input id="revNeed" placeholder="Водный баланс, регулярность перекусов..."></div>
+        <div><label>Цель на следующую неделю (Next week's goal)</label><input id="revGoal" placeholder="Получить допуск врача, 4 приёма пищи..."></div>
+      </div>
+      <div class="row wrap" style="margin-top:6px">
+        <button class="btn" id="btnGenReport">1. Сгенерировать сводку недели</button>
+        <button class="btn secondary" id="btnCopyReport">2. Скопировать отчёт</button>
+        <button class="btn secondary" id="btnArchWeek">3. Сохранить в архив</button>
+      </div>
+      <textarea id="weeklyReportText" rows="12" style="margin-top:10px" placeholder="Здесь появится полный структурированный отчёт недели..."></textarea>
+    </div>
+
+    <div class="card">
+      <b>Архив сохранённых недель</b>
+      <div id="archiveContainer" style="margin-top:8px"></div>
+    </div>
+  </section>
+
+  <!-- 8. SETTINGS & BACKUP -->
+  <section id="page-settings" class="page">
+    <div class="card">
+      <b>📲 Как открыть как приложение на iPhone / Android (без поиска файла)</b>
+      <div class="small muted" style="margin-top:6px">
+        1. Залей этот файл (например, как <code>index.html</code>) на <b>GitHub Pages</b> (или открой через локальный сервер / Safari).<br>
+        2. На <b>iPhone (Safari)</b>: нажми кнопку <b>«Поделиться»</b> (квадрат со стрелкой вверх) → пролистай вниз → выбери <b>«На экран «Домой»»</b>.<br>
+        3. На <b>Android (Chrome)</b>: нажми <b>«⋮»</b> (меню) → <b>«Добавить на главный экран»</b> или <b>«Установить приложение»</b>.<br>
+        4. На рабочем столе появится иконка <b>Football V3</b> — приложение будет открываться в полноэкранном режиме без адресной строки и без необходимости каждый раз искать файл.
+      </div>
+    </div>
+
+    <div class="section-title">
+      <span>Настройки и Резервная копия</span>
+    </div>
+    <div class="card">
+      <b>Автосохранение, PWA и перенос данных</b>
+      <p class="small muted">Все отметки (подходы, веса, съеденные блюда, гидратация, самочувствие, архив) автоматически сохраняются в память вашего устройства (LocalStorage). Регулярно скачивайте JSON-резервную копию.</p>
+      <div class="row wrap">
+        <button class="btn" id="btnExportJson">⬇ Скачать резервную копию (JSON)</button>
+        <label class="btn secondary" style="margin:0;cursor:pointer">
+          ⬆ Восстановить из JSON
+          <input type="file" id="importJsonInput" accept=".json,application/json" style="display:none">
+        </label>
+        <button class="btn danger" id="btnResetData">Сбросить к начальному плану 30.11–06.12</button>
+      </div>
+    </div>
+    <div class="card">
+      <b>Профиль спортсменки</b>
+      <div class="small muted">
+        Возраст: 19 лет · Рост: 180 см · Вес: ~68–69 кг · Позиция: Защитник · Реабилитация: ~7 месяцев после пластики ПКС (левое колено) · Цель: набор мышечной массы, сила, скорость и безопасное возвращение в футбол.
+      </div>
+    </div>
+  </section>
+</main>
+
+<nav class="tabs" id="mainNav">
+  <button class="active" data-page="dashboard"><b>⌂</b>Главная</button>
+  <button data-page="training"><b>⚡</b>Зал</button>
+  <button data-page="nutrition"><b>◉</b>Питание</button>
+  <button data-page="calendar"><b>📅</b>Календарь</button>
+  <button data-page="progress"><b>↗</b>Прогресс</button>
+  <button data-page="recovery"><b>♡</b>Колено</button>
+  <button data-page="review"><b>▤</b>Отчёт</button>
+  <button data-page="settings"><b>⚙</b>Бэкап</button>
+</nav>
+
+<script>
+(function(){
+const STORAGE_KEY = 'mfj_v3_pro_master_db_v1';
+
+// Dynamic PWA Manifest & Service Worker registration (cache-safe)
+try {
+  const manifestObj = {
+    name: "MY FOOTBALL JOURNEY V3 PRO",
+    short_name: "Football V3",
+    start_url: ".",
+    display: "standalone",
+    background_color: "#090e0b",
+    theme_color: "#090e0b"
+  };
+  const mBlob = new Blob([JSON.stringify(manifestObj)], {type: 'application/manifest+json'});
+  const mLink = document.createElement('link');
+  mLink.rel = 'manifest';
+  mLink.href = URL.createObjectURL(mBlob);
+  document.head.appendChild(mLink);
+} catch(e) {}
+
+const QUOTES = [
+  {en:"Discipline beats motivation when motivation fades.", ru:"Дисциплина побеждает мотивацию, когда мотивация угасает."},
+  {en:"Stronger every week, smarter every step.", ru:"Сильнее с каждой неделей, умнее с каждым шагом."},
+  {en:"Patience in recovery builds power on the pitch.", ru:"Терпение в восстановлении создаёт силу на футбольном поле."},
+  {en:"Control the controllables: sleep, fuel, and effort.", ru:"Контролируй то, что зависит от тебя: сон, питание и усилия."},
+  {en:"A defender’s mindset: unbreakable, composed, prepared.", ru:"Менталитет защитника: несгибаемая, хладнокровная, готовая."},
+  {en:"Small daily wins create unstoppable momentum.", ru:"Маленькие ежедневные победы создают неудержимый импульс."},
+  {en:"Respect the process; the comeback is always stronger than the setback.", ru:"Уважай процесс: возвращение всегда сильнее, чем шаг назад."},
+  {en:"Fuel your muscles like an athlete, recover like a pro.", ru:"Питай мышцы как атлет, восстанавливайся как профессионал."}
+];
+
+const PHOTOS = {
+  oats: "https://images.pexels.com/photos/216951/pexels-photo-216951.jpeg?auto=compress&cs=tinysrgb&w=600",
+  turkey_pasta: "https://images.pexels.com/photos/1279330/pexels-photo-1279330.jpeg?auto=compress&cs=tinysrgb&w=600",
+  skyr: "https://images.pexels.com/photos/704971/pexels-photo-704971.jpeg?auto=compress&cs=tinysrgb&w=600",
+  turkey_potato: "https://images.pexels.com/photos/262959/pexels-photo-262959.jpeg?auto=compress&cs=tinysrgb&w=600",
+  cottage: "https://images.pexels.com/photos/1092730/pexels-photo-1092730.jpeg?auto=compress&cs=tinysrgb&w=600",
+  beef_potato: "https://images.pexels.com/photos/361184/pexels-photo-361184.jpeg?auto=compress&cs=tinysrgb&w=600",
+  overnight: "https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&cs=tinysrgb&w=600",
+  avocado_pasta: "https://images.pexels.com/photos/1437267/pexels-photo-1437267.jpeg?auto=compress&cs=tinysrgb&w=600",
+  eggs: "https://images.pexels.com/photos/824635/pexels-photo-824635.jpeg?auto=compress&cs=tinysrgb&w=600",
+  cream_turkey: "https://images.pexels.com/photos/1640772/pexels-photo-1640772.jpeg?auto=compress&cs=tinysrgb&w=600",
+  yogurt: "https://images.pexels.com/photos/1099680/pexels-photo-1099680.jpeg?auto=compress&cs=tinysrgb&w=600",
+  beef_veg: "https://images.pexels.com/photos/769289/pexels-photo-769289.jpeg?auto=compress&cs=tinysrgb&w=600"
+};
+
+const FOOD_DB_100G = [
+  {name:"Грудка индейки (сырая)", kcal:114, p:24.0, f:1.5, c:0.0},
+  {name:"Говядина постная", kcal:187, p:20.0, f:11.5, c:0.0},
+  {name:"Яйца куриные", kcal:155, p:12.6, f:10.6, c:1.1},
+  {name:"Творог 5%", kcal:121, p:17.2, f:5.0, c:1.8},
+  {name:"Skyr натуральный", kcal:63, p:11.0, f:0.2, c:4.0},
+  {name:"Греческий йогурт", kcal:97, p:9.0, f:5.0, c:3.8},
+  {name:"Молоко 2%", kcal:50, p:3.3, f:2.0, c:4.8},
+  {name:"Овсяные хлопья (сухие)", kcal:370, p:12.5, f:6.2, c:62.0},
+  {name:"Паста твёрдых сортов (сухая)", kcal:355, p:12.5, f:1.5, c:71.0},
+  {name:"Картофель", kcal:77, p:2.0, f:0.1, c:17.0},
+  {name:"Хлеб цельнозерновой", kcal:247, p:9.0, f:3.4, c:43.0},
+  {name:"Авокадо", kcal:160, p:2.0, f:14.7, c:8.5},
+  {name:"Банан", kcal:89, p:1.1, f:0.3, c:22.8},
+  {name:"Ягоды (смесь)", kcal:45, p:0.8, f:0.3, c:10.0},
+  {name:"Орехи грецкие / арахис", kcal:620, p:18.0, f:56.0, c:14.0},
+  {name:"Огурцы / Помидоры / Спаржа", kcal:20, p:1.2, f:0.2, c:3.8}
+];
+
+const DEFAULT_WORKOUTS = {
+  1: {
+    dayName: "Пн · 30.11", date: "2026-11-30", type: "Отдых",
+    title: "Понедельник · 30.11 · Подготовка и контроль колена",
+    notes: "До старта программы зала 01.12. Контроль реакции колена, мобильность и подготовка.",
+    exercises: [
+      {name:"Мягкая мобильность голеностопа и тазобедренных", sets:[{w:0,r:10,rpe:4,done:false}]},
+      {name:"Изометрический контроль квадрицепса (без боли)", sets:[{w:0,r:8,rpe:4,done:false}]}
+    ]
+  },
+  2: {
+    dayName: "Вт · 01.12", date: "2026-12-01", type: "Зал",
+    title: "Вторник · 01.12 · Верх тела A (безопасная опора)",
+    notes: "Все упражнения сидя или с упором грудью, без отталкивания левой ногой. 3–4 повтора в запасе.",
+    exercises: [
+      {name:"Жим в тренажёре сидя", sets:[{w:25,r:10,rpe:6,done:false},{w:25,r:10,rpe:6,done:false},{w:25,r:9,rpe:6,done:false}]},
+      {name:"Тяга с упором грудью", sets:[{w:25,r:10,rpe:6,done:false},{w:25,r:10,rpe:6,done:false},{w:25,r:10,rpe:6,done:false}]},
+      {name:"Тяга верхнего блока", sets:[{w:30,r:10,rpe:6,done:false},{w:30,r:10,rpe:6,done:false},{w:30,r:10,rpe:6,done:false}]},
+      {name:"Жим плеч сидя с опорой спины", sets:[{w:16,r:10,rpe:6,done:false},{w:16,r:10,rpe:6,done:false}]},
+      {name:"Бицепс + трицепс сидя (суперсет)", sets:[{w:12,r:12,rpe:6,done:false},{w:12,r:12,rpe:6,done:false}]},
+      {name:"Dead bug (контроль кора)", sets:[{w:0,r:16,rpe:5,done:false},{w:0,r:16,rpe:5,done:false}]}
+    ]
+  },
+  3: {
+    dayName: "Ср · 02.12", date: "2026-12-02", type: "Отдых",
+    title: "Среда · 02.12 · Восстановление и питание",
+    notes: "Без прыжков и тестов колена. Следим за сном, водой (2500 мл) и 4 приёмами пищи.",
+    exercises: [
+      {name:"Лёгкая ходьба и растяжка верха тела (15 мин)", sets:[{w:0,r:1,rpe:3,done:false}]}
+    ]
+  },
+  4: {
+    dayName: "Чт · 03.12", date: "2026-12-03", type: "Зал (Условно)",
+    title: "Четверг · 03.12 · Силовая ног (ТОЛЬКО при допуске врача)",
+    notes: "УСЛОВНО: выполнять только если специалист подтвердил нагрузку и нет боли/отёка. Иначе пропустить!",
+    exercises: [
+      {name:"Приседание со штангой (контролируемая амплитуда)", sets:[{w:30,r:6,rpe:5,done:false},{w:30,r:6,rpe:6,done:false}]},
+      {name:"Hip Thrust / Ягодичный мост", sets:[{w:40,r:10,rpe:6,done:false},{w:45,r:8,rpe:6,done:false}]},
+      {name:"Сгибание ног в тренажёре сидя/лёжа", sets:[{w:20,r:10,rpe:5,done:false},{w:20,r:10,rpe:6,done:false}]},
+      {name:"Подъём на носки с опорой", sets:[{w:15,r:12,rpe:5,done:false},{w:15,r:12,rpe:6,done:false}]}
+    ]
+  },
+  5: {
+    dayName: "Пт · 04.12", date: "2026-12-04", type: "Отдых",
+    title: "Пятница · 04.12 · День восстановления",
+    notes: "Оценить реакцию колена утром после четверга (боль, отёк, объём движений).",
+    exercises: [
+      {name:"Контроль утренней реакции колена и самочувствия", sets:[{w:0,r:1,rpe:2,done:false}]}
+    ]
+  },
+  6: {
+    dayName: "Сб · 05.12", date: "2026-12-05", type: "Зал",
+    title: "Суббота · 05.12 · Верх тела B + короткий контроль",
+    notes: "Без прыжков, максимальных ускорений и резких смен направления.",
+    exercises: [
+      {name:"Жим гантелей на наклонной скамье", sets:[{w:14,r:10,rpe:6,done:false},{w:14,r:10,rpe:6,done:false},{w:14,r:9,rpe:6,done:false}]},
+      {name:"Тяга с упором грудью", sets:[{w:25,r:10,rpe:6,done:false},{w:25,r:10,rpe:6,done:false},{w:25,r:10,rpe:6,done:false}]},
+      {name:"Обратные разведения в тренажёре (задняя дельта)", sets:[{w:15,r:12,rpe:6,done:false},{w:15,r:12,rpe:6,done:false}]},
+      {name:"Бицепс + трицепс", sets:[{w:12,r:12,rpe:6,done:false},{w:12,r:12,rpe:6,done:false}]}
+    ]
+  },
+  0: {
+    dayName: "Вс · 06.12", date: "2026-12-06", type: "Обзор",
+    title: "Воскресенье · 06.12 · Полный отдых и Weekly Review",
+    notes: "Сформировать отчёт недели, оценить колено и сохранить неделю в архив.",
+    exercises: [
+      {name:"Заполнить воскресный отчёт и обновить архив", sets:[{w:0,r:1,rpe:2,done:false}]}
+    ]
+  }
+};
+
+const DEFAULT_MEALS = {
+  1: [
+    {id:"m1_1",type:"Завтрак",name:"Banana & Berry Oats (Овсянка с бананом и ягодами)",time:"10 мин",kcal:585,p:18,f:14,c:96,eaten:false,img:PHOTOS.oats,
+     ingredients:[{n:"Овсяные хлопья",g:70},{n:"Молоко 2%",g:200},{n:"Банан",g:100},{n:"Ягоды",g:100},{n:"Арахисовая паста",g:15}],
+     recipe:"Сварите овсяные хлопья на молоке 5–7 минут до кремовой текстуры. Выложите сверху нарезанный банан, ягоды и добавьте ложку арахисовой пасты."},
+    {id:"m1_2",type:"Обед",name:"Грудка индейки на гриле с пастой и овощами",time:"20 мин",kcal:730,p:52,f:16,c:92,eaten:false,img:PHOTOS.turkey_pasta,
+     ingredients:[{n:"Грудка индейки",g:180},{n:"Паста (сухая)",g:100},{n:"Огурец и помидор",g:250},{n:"Оливковое масло",g:10}],
+     recipe:"Отварите пасту аль денте. Обжарьте индейку на сковороде-гриль по 4–5 минут с каждой стороны. Подайте со свежими овощами, заправленными оливковым маслом."},
+    {id:"m1_3",type:"Перекус",name:"Skyr с бананом и грецкими орехами",time:"3 мин",kcal:345,p:24,f:11,c:38,eaten:false,img:PHOTOS.skyr,
+     ingredients:[{n:"Skyr натуральный",g:200},{n:"Банан",g:120},{n:"Грецкие орехи",g:15}],
+     recipe:"Выложите охлаждённый skyr в пиалу, добавьте кружочки банана и измельчённые орехи."},
+    {id:"m1_4",type:"Ужин",name:"Белковый ужин: индейка запечённая с картофелем и спаржей",time:"25 мин",kcal:695,p:49,f:14,c:90,eaten:false,img:PHOTOS.turkey_potato,
+     ingredients:[{n:"Грудка индейки",g:170},{n:"Картофель",g:400},{n:"Спаржа",g:200},{n:"Оливковое масло",g:8}],
+     recipe:"Запеките дольки картофеля и грудку индейки при 190°C около 22 минут. За 7 минут до готовности добавьте спаржу с каплей масла."}
+  ],
+  2: [
+    {id:"m2_1",type:"Завтрак",name:"Творожный боул с йогуртом, ягодами и тостом",time:"5 мин",kcal:610,p:42,f:12,c:82,eaten:false,img:PHOTOS.cottage,
+     ingredients:[{n:"Творог 5%",g:200},{n:"Греческий йогурт",g:100},{n:"Банан",g:120},{n:"Ягоды",g:100},{n:"Хлеб цельнозерновой",g:70}],
+     recipe:"Смешайте творог с йогуртом до нежной консистенции, украсьте бананом и ягодами, подайте с подсушенным тостом."},
+    {id:"m2_2",type:"Обед",name:"Говядина с запечённым картофелем и салатом",time:"25 мин",kcal:740,p:46,f:24,c:84,eaten:false,img:PHOTOS.beef_potato,
+     ingredients:[{n:"Говядина постная",g:170},{n:"Картофель",g:400},{n:"Огурец и помидор",g:250},{n:"Оливковое масло",g:10}],
+     recipe:"Обжарьте стейк или медальоны из говядины до желаемой прожарки, дайте отдохнуть 5 минут. Подайте с отварным или запечённым картофелем и овощами."},
+    {id:"m2_3",type:"Перекус",name:"Overnight Oats с чиа и ягодами",time:"5 мин (+ночь)",kcal:485,p:27,f:11,c:68,eaten:false,img:PHOTOS.overnight,
+     ingredients:[{n:"Овсяные хлопья",g:70},{n:"Skyr",g:150},{n:"Молоко",g:100},{n:"Ягоды",g:100},{n:"Семена чиа",g:10}],
+     recipe:"Смешайте овсянку, skyr, молоко и семена чиа в банке с вечера. Утром добавьте свежие или размороженные ягоды."},
+    {id:"m2_4",type:"Ужин",name:"Индейка с пастой, авокадо и томатами",time:"20 мин",kcal:745,p:50,f:21,c:88,eaten:false,img:PHOTOS.avocado_pasta,
+     ingredients:[{n:"Грудка индейки",g:180},{n:"Паста (сухая)",g:100},{n:"Авокадо",g:50},{n:"Помидоры",g:150}],
+     recipe:"Смешайте горячую пасту с нарезанным кубиками авокадо и томатами, сверху выложите сочные кусочки обжаренной индейки."}
+  ],
+  3: [
+    {id:"m3_1",type:"Завтрак",name:"Омлет из 3 яиц с тостами, томатами и skyr",time:"12 мин",kcal:635,p:41,f:24,c:62,eaten:false,img:PHOTOS.eggs,
+     ingredients:[{n:"Яйца (3 шт.)",g:180},{n:"Хлеб",g:100},{n:"Помидоры",g:150},{n:"Skyr",g:150}],
+     recipe:"Взбейте яйца со щепоткой соли и приготовьте пышный омлет под крышкой. Подайте с тостами, свежими томатами и порцией skyr."},
+    {id:"m3_2",type:"Обед",name:"Индейка в сливочно-йогуртовом соусе со спаржей и пастой",time:"20 мин",kcal:690,p:51,f:14,c:88,eaten:false,img:PHOTOS.cream_turkey,
+     ingredients:[{n:"Грудка индейки",g:180},{n:"Паста (сухая)",g:90},{n:"Спаржа",g:200},{n:"Греческий йогурт",g:50}],
+     recipe:"Обжарьте индейку со спаржей, в конце добавьте ложку греческого йогурта и перемешайте с горячей пастой."},
+    {id:"m3_3",type:"Перекус",name:"Греческий йогурт с бананом и ягодами",time:"3 мин",kcal:365,p:21,f:8,c:52,eaten:false,img:PHOTOS.yogurt,
+     ingredients:[{n:"Греческий йогурт",g:250},{n:"Банан",g:120},{n:"Ягоды",g:100}],
+     recipe:"Соедините охлаждённый греческий йогурт с нарезанным бананом и ягодами."},
+    {id:"m3_4",type:"Ужин",name:"Говядина тушёная с картофелем и свежим огурцом",time:"25 мин",kcal:675,p:45,f:21,c:75,eaten:false,img:PHOTOS.beef_veg,
+     ingredients:[{n:"Говядина",g:170},{n:"Картофель",g:350},{n:"Огурец",g:200},{n:"Масло оливковое",g:8}],
+     recipe:"Приготовьте мягкую говядину на сковороде с травами, подайте с отварным картофелем и хрустящим огурцом."}
+  ],
+  4: [
+    {id:"m4_1",type:"Завтрак",name:"Apple & Cinnamon Oats (Овсянка с яблоком и корицей)",time:"10 мин",kcal:540,p:16,f:14,c:86,eaten:false,img:PHOTOS.oats,
+     ingredients:[{n:"Овсяные хлопья",g:70},{n:"Молоко 2%",g:200},{n:"Яблоко",g:150},{n:"Орехи",g:15},{n:"Корица",g:2}],
+     recipe:"Сварите овсянку на молоке, добавьте тёртое или нарезанное яблоко, щепотку корицы и дробленые орехи."},
+    {id:"m4_2",type:"Обед",name:"Индейка с пастой и большим овощным салатом",time:"20 мин",kcal:765,p:53,f:16,c:100,eaten:false,img:PHOTOS.turkey_pasta,
+     ingredients:[{n:"Грудка индейки",g:180},{n:"Паста (сухая)",g:110},{n:"Огурец и помидор",g:250},{n:"Оливковое масло",g:10}],
+     recipe:"Отварите пасту, обжарьте ломтики индейки со специями и подайте с крупно нарезанными овощами."},
+    {id:"m4_3",type:"Перекус",name:"Skyr с яблоком и бананом",time:"3 мин",kcal:310,p:23,f:2,c:49,eaten:false,img:PHOTOS.skyr,
+     ingredients:[{n:"Skyr",g:200},{n:"Яблоко",g:150},{n:"Банан",g:60}],
+     recipe:"Нарежьте яблоко и половину банана кубиками, смешайте со skyr."},
+    {id:"m4_4",type:"Ужин",name:"Медальоны из индейки с картофелем и спаржей",time:"25 мин",kcal:690,p:50,f:13,c:91,eaten:false,img:PHOTOS.turkey_potato,
+     ingredients:[{n:"Грудка индейки",g:180},{n:"Картофель",g:400},{n:"Спаржа",g:200},{n:"Масло",g:7}],
+     recipe:"Обжарьте индейку и спаржу на гриле, подайте с отварным молодым картофелем."}
+  ],
+  5: [
+    {id:"m5_1",type:"Завтрак",name:"Яичница из 3 яиц, тосты, томаты и йогурт",time:"10 мин",kcal:605,p:36,f:23,c:61,eaten:false,img:PHOTOS.eggs,
+     ingredients:[{n:"Яйца (3 шт.)",g:180},{n:"Хлеб",g:90},{n:"Помидоры",g:150},{n:"Греческий йогурт",g:150}],
+     recipe:"Приготовьте яичницу-глазунью или скрэмбл, подайте с поджаренным хлебом, томатами и йогуртом."},
+    {id:"m5_2",type:"Обед",name:"Говядина с пастой и томатно-огуречным салатом",time:"22 мин",kcal:745,p:47,f:23,c:86,eaten:false,img:PHOTOS.beef_potato,
+     ingredients:[{n:"Говядина",g:170},{n:"Паста (сухая)",g:100},{n:"Огурец и помидор",g:250},{n:"Оливковое масло",g:10}],
+     recipe:"Обжарьте полоски говядины на сильном огне 5–6 минут, соедините с пастой и свежими овощами."},
+    {id:"m5_3",type:"Перекус",name:"Skyr с бананом и лесными ягодами",time:"3 мин",kcal:340,p:23,f:2,c:56,eaten:false,img:PHOTOS.skyr,
+     ingredients:[{n:"Skyr",g:200},{n:"Банан",g:120},{n:"Ягоды",g:100}],
+     recipe:"Смешайте skyr с бананом и ягодами для быстрого восстановления гликогена и белка."},
+    {id:"m5_4",type:"Ужин",name:"Филе индейки на гриле с картофелем и спаржей",time:"22 мин",kcal:695,p:50,f:14,c:91,eaten:false,img:PHOTOS.turkey_potato,
+     ingredients:[{n:"Грудка индейки",g:180},{n:"Картофель",g:400},{n:"Спаржа",g:200},{n:"Масло оливковое",g:8}],
+     recipe:"Приготовьте индейку и спаржу на гриле, подайте с тёплым картофелем."}
+  ],
+  6: [
+    {id:"m6_1",type:"Завтрак",name:"Protein Oats (Белковая овсянка с творогом и ягодами)",time:"10 мин",kcal:615,p:38,f:12,c:86,eaten:false,img:PHOTOS.oats,
+     ingredients:[{n:"Овсяные хлопья",g:60},{n:"Творог",g:150},{n:"Молоко",g:150},{n:"Банан",g:100},{n:"Ягоды",g:80}],
+     recipe:"Сварите овсянку на молоке, снимите с огня и вмешайте мягкий творог до кремообразности. Украсьте бананом и ягодами."},
+    {id:"m6_2",type:"Обед",name:"Индейка с картофелем и хрустящими овощами",time:"22 мин",kcal:660,p:49,f:13,c:84,eaten:false,img:PHOTOS.turkey_potato,
+     ingredients:[{n:"Грудка индейки",g:180},{n:"Картофель",g:350},{n:"Огурец и помидор",g:250},{n:"Оливковое масло",g:8}],
+     recipe:"Запеките или отварите картофель, подайте с сочной грудкой индейки и овощным салатом."},
+    {id:"m6_3",type:"Перекус",name:"Skyr с яблоком и бананом после тренировки",time:"3 мин",kcal:345,p:23,f:2,c:58,eaten:false,img:PHOTOS.skyr,
+     ingredients:[{n:"Skyr",g:200},{n:"Яблоко",g:150},{n:"Банан",g:100}],
+     recipe:"Лёгкий и быстрый белково-углеводный перекус сразу после субботнего зала."},
+    {id:"m6_4",type:"Ужин",name:"Паста с индейкой, авокадо и спелыми томатами",time:"20 мин",kcal:745,p:50,f:21,c:88,eaten:false,img:PHOTOS.avocado_pasta,
+     ingredients:[{n:"Грудка индейки",g:180},{n:"Паста (сухая)",g:100},{n:"Авокадо",g:50},{n:"Помидоры",g:150}],
+     recipe:"Отварите пасту, добавьте обжаренную индейку, ломтики авокадо и свежие помидоры."}
+  ],
+  0: [
+    {id:"m0_1",type:"Завтрак",name:"Творог с яйцами, тостами и бананом",time:"12 мин",kcal:665,p:44,f:19,c:78,eaten:false,img:PHOTOS.eggs,
+     ingredients:[{n:"Яйца (2 шт.)",g:120},{n:"Творог",g:150},{n:"Хлеб",g:100},{n:"Банан",g:120}],
+     recipe:"Приготовьте яйца всмятку или скрэмбл, подайте с творогом, хрустящим хлебом и бананом."},
+    {id:"m0_2",type:"Обед",name:"Воскресная говядина с картофелем и овощами",time:"25 мин",kcal:755,p:48,f:24,c:84,eaten:false,img:PHOTOS.beef_potato,
+     ingredients:[{n:"Говядина",g:180},{n:"Картофель",g:400},{n:"Овощи (огурец/помидор)",g:250},{n:"Оливковое масло",g:10}],
+     recipe:"Приготовьте нежную говядину, подайте с картофелем и большим салатом из свежих овощей."},
+    {id:"m0_3",type:"Перекус",name:"Йогурт с ягодами и тостом",time:"4 мин",kcal:375,p:19,f:9,c:53,eaten:false,img:PHOTOS.yogurt,
+     ingredients:[{n:"Греческий йогурт",g:250},{n:"Ягоды",g:100},{n:"Хлеб",g:50}],
+     recipe:"Подайте густой греческий йогурт с ягодами и подсушенным ломтиком хлеба."},
+    {id:"m0_4",type:"Ужин",name:"Индейка с пастой, спаржей и томатами",time:"20 мин",kcal:715,p:51,f:14,c:94,eaten:false,img:PHOTOS.turkey_pasta,
+     ingredients:[{n:"Грудка индейки",g:180},{n:"Паста (сухая)",g:90},{n:"Спаржа",g:200},{n:"Помидоры",g:150},{n:"Оливковое масло",g:7}],
+     recipe:"Обжарьте индейку со спаржей и томатами черри, соедините с пастой и сбрызните оливковым маслом."}
+  ]
+};
+
+const ALT_MEALS_POOL = [
+  {type:"Завтрак",name:"Overnight Oats с чиа и ягодами",time:"5 мин",kcal:485,p:27,f:11,c:68,img:PHOTOS.overnight,ingredients:[{n:"Овсянка",g:70},{n:"Skyr",g:150},{n:"Молоко",g:100},{n:"Ягоды",g:100},{n:"Чиа",g:10}],recipe:"Смешайте ингредиенты с вечера, утром добавьте ягоды."},
+  {type:"Завтрак",name:"Protein Oats с творогом и бананом",time:"10 мин",kcal:615,p:38,f:12,c:86,img:PHOTOS.oats,ingredients:[{n:"Овсянка",g:60},{n:"Творог",g:150},{n:"Молоко",g:150},{n:"Банан",g:100},{n:"Ягоды",g:80}],recipe:"Сварите овсянку на молоке и вмешайте творог."},
+  {type:"Обед",name:"Индейка с картофелем и авокадо-салатом",time:"20 мин",kcal:710,p:50,f:18,c:85,img:PHOTOS.avocado_pasta,ingredients:[{n:"Грудка индейки",g:180},{n:"Картофель",g:380},{n:"Авокадо",g:50},{n:"Помидор и огурец",g:200}],recipe:"Обжарьте индейку, подайте с картофелем и салатом с авокадо."},
+  {type:"Ужин",name:"Говядина с пастой и спаржей",time:"22 мин",kcal:735,p:47,f:22,c:85,img:PHOTOS.beef_veg,ingredients:[{n:"Говядина",g:170},{n:"Паста (сухая)",g:95},{n:"Спаржа",g:200},{n:"Масло",g:8}],recipe:"Обжарьте говядину и спаржу, смешайте с пастой."}
+];
+
+function createInitialState(){
+  return {
+    quoteIdx: 0,
+    selectedTrainDay: 2,
+    selectedNutDay: 2,
+    waterMl: 750,
+    waterGoalMl: 2500,
+    calYear: 2026,
+    calMonth: 11,
+    calSelectedDate: "2026-12-01",
+    workouts: JSON.parse(JSON.stringify(DEFAULT_WORKOUTS)),
+    workoutHistory: [],
+    footballSessions: [],
+    meals: JSON.parse(JSON.stringify(DEFAULT_MEALS)),
+    calcItems: [],
+    progressPhotos: [],
+    weights: [
+      {date:"2026-11-23", val:68.4},
+      {date:"2026-11-29", val:68.6}
+    ],
+    prs: {
+      "Hip Thrust / Ягодичный мост": {weight:45, reps:8, date:"2026-11-18", history:[{weight:40,reps:10,date:"2026-11-10"},{weight:45,reps:8,date:"2026-11-18"}]},
+      "Romanian Deadlift": {weight:45, reps:8, date:"2026-11-15", history:[{weight:40,reps:10,date:"2026-11-08"},{weight:45,reps:8,date:"2026-11-15"}]},
+      "Жим в тренажёре сидя": {weight:25, reps:10, date:"2026-11-19", history:[{weight:25,reps:10,date:"2026-11-19"}]},
+      "Тяга с упором грудью": {weight:25, reps:10, date:"2026-11-19", history:[{weight:25,reps:10,date:"2026-11-19"}]}
+    },
+    recoveries: [
+      {date:"2026-11-29", sleep:8, energy:8, fatigue:3, sore:2, pain:0, swell:"Нет", stab:"Стабильно", notes:"Колено спокойное, готова к аккуратному старту зала со вторника."}
+    ],
+    archive: [
+      {
+        id: 20261129,
+        label: "23–29 ноября 2026 · Медицинская пауза и оценка колена",
+        created: "2026-11-29",
+        report: "План недели 23–29.11: медицинская оценка левого колена после 3 «прострелов» на беге 20.11. Футбол и силовые ног стояли на паузе до заключения специалиста. На неделю 30.11–06.12 запланирован осторожный старт верха тела с 01.12; нагрузка на ноги условна и только при допуске врача."
+      }
+    ]
+  };
+}
+
+let db = loadDB();
+function loadDB(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(!raw) return createInitialState();
+    return Object.assign(createInitialState(), JSON.parse(raw));
+  }catch(e){
+    return createInitialState();
+  }
+}
+function saveDB(){
+  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(db)); }catch(e){}
+  renderAll();
+}
+function notify(msg){
+  const box = document.getElementById('toastBox');
+  box.textContent = msg;
+  box.style.display = 'block';
+  clearTimeout(notify._t);
+  notify._t = setTimeout(()=>{ box.style.display = 'none'; }, 2400);
+}
+function esc(s){
+  return String(s??'').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function goPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  const target = document.getElementById('page-'+id);
+  if(target) target.classList.add('active');
+  document.querySelectorAll('#mainNav button').forEach(b=>b.classList.toggle('active', b.dataset.page===id));
+  renderAll();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+// Rest Timer
+let timerInt = null, timerSec = 90;
+function startTimer(sec){
+  clearInterval(timerInt);
+  timerSec = sec;
+  updateTimerUI();
+  document.getElementById('timerStatus').textContent = 'Идёт отдых...';
+  timerInt = setInterval(()=>{
+    timerSec--;
+    updateTimerUI();
+    if(timerSec <= 0){
+      clearInterval(timerInt);
+      document.getElementById('timerStatus').textContent = 'Время отдыха вышло! Следующий подход.';
+      notify('Время отдыха вышло!');
+    }
+  }, 1000);
+}
+function stopTimer(){
+  clearInterval(timerInt);
+  document.getElementById('timerStatus').textContent = 'Таймер остановлен';
+}
+function updateTimerUI(){
+  const m = String(Math.floor(Math.max(0,timerSec)/60)).padStart(2,'0');
+  const s = String(Math.max(0,timerSec)%60).padStart(2,'0');
+  document.getElementById('timerDisplay').textContent = `${m}:${s}`;
+}
+
+function switchTrainTab(t){
+  ['gym','football','history'].forEach(k=>{
+    document.getElementById('st-'+k).classList.toggle('active', k===t);
+    document.getElementById('train-'+k+'-view').style.display = k===t ? 'block' : 'none';
+  });
+}
+
+function checkAndUpdatePR(name, weight, reps, date){
+  const cur = db.prs[name];
+  if(!cur || weight > cur.weight || (weight === cur.weight && reps > cur.reps)){
+    const hist = cur ? cur.history.slice() : [];
+    hist.push({weight, reps, date});
+    db.prs[name] = {weight, reps, date, history: hist};
+  }
+}
+
+function renderTraining(){
+  const order = [1,2,3,4,5,6,0];
+  const strip = document.getElementById('trainDayStrip');
+  strip.innerHTML = order.map(d=>{
+    const w = db.workouts[d];
+    const doneSets = w.exercises.reduce((a,ex)=>a+ex.sets.filter(s=>s.done).length,0);
+    const totSets = w.exercises.reduce((a,ex)=>a+ex.sets.length,0);
+    return `<button class="day-btn ${db.selectedTrainDay===d?'active':''}" data-tday="${d}">
+      <b>${esc(w.dayName)}</b>
+      <small>${esc(w.type)}</small>
+      <small style="color:var(--lime)">${doneSets}/${totSets}</small>
+    </button>`;
+  }).join('');
+  strip.querySelectorAll('button[data-tday]').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      db.selectedTrainDay = Number(btn.dataset.tday);
+      saveDB();
+    });
+  });
+
+  const d = db.selectedTrainDay;
+  const w = db.workouts[d];
+  let totalVol = 0, doneSets = 0, totalSets = 0;
+  w.exercises.forEach(ex=>ex.sets.forEach(s=>{
+    totalSets++;
+    if(s.done){ doneSets++; totalVol += (Number(s.w)||0)*(Number(s.r)||0); }
+  }));
+
+  let html = `
+    <div class="row wrap">
+      <div>
+        <b style="font-size:16px">${esc(w.title)}</b>
+        <div class="small muted">Дата: ${esc(w.date)} · Подходов: ${doneSets}/${totalSets} · Тоннаж: <b>${totalVol} кг</b></div>
+      </div>
+      <div class="row wrap">
+        <button class="btn sm secondary" id="btnAddEx">+ Упражнение</button>
+        <button class="btn sm" id="btnFinishWo">Сохранить тренировку</button>
+      </div>
+    </div>
+    <label style="margin-top:8px">Заметки к тренировке</label>
+    <input id="woNotesInput" value="${esc(w.notes)}">
+  `;
+
+  w.exercises.forEach((ex, ei)=>{
+    const prev = db.prs[ex.name];
+    html += `<div class="ex-card">
+      <div class="row wrap">
+        <div>
+          <b>${esc(ex.name)}</b>
+          ${prev ? `<span class="pill" style="margin-left:6px">PR: ${prev.weight} кг × ${prev.reps}</span>` : ''}
+        </div>
+        <div class="row">
+          <button class="btn ghost" data-addset="${ei}">+ Подход</button>
+          <button class="btn ghost" style="color:var(--red)" data-delex="${ei}">Удалить</button>
+        </div>
+      </div>
+      <div class="set-row small muted" style="margin-top:8px">
+        <div>Подход</div><div>Вес (кг)</div><div>Повторы</div><div>RPE</div><div>Готово</div><div></div>
+      </div>
+      ${ex.sets.map((s, si)=>`
+        <div class="set-row">
+          <div class="small">Set ${si+1}</div>
+          <input type="number" step="0.5" value="${s.w}" data-ei="${ei}" data-si="${si}" data-f="w">
+          <input type="number" value="${s.r}" data-ei="${ei}" data-si="${si}" data-f="r">
+          <input type="number" step="0.5" max="10" value="${s.rpe}" data-ei="${ei}" data-si="${si}" data-f="rpe">
+          <input type="checkbox" class="check" ${s.done?'checked':''} data-done-ei="${ei}" data-done-si="${si}">
+          <button class="btn ghost" style="padding:4px 6px;color:var(--red)" data-delset-ei="${ei}" data-delset-si="${si}">✕</button>
+        </div>
+      `).join('')}
+    </div>`;
+  });
+
+  const card = document.getElementById('workoutEditorCard');
+  card.innerHTML = html;
+
+  document.getElementById('woNotesInput').addEventListener('change', e=>{
+    db.workouts[d].notes = e.target.value;
+    saveDB();
+  });
+  document.getElementById('btnAddEx').addEventListener('click', ()=>{
+    const name = prompt('Название упражнения:');
+    if(!name || !name.trim()) return;
+    db.workouts[d].exercises.push({name:name.trim(), sets:[{w:20,r:10,rpe:6,done:false}]});
+    saveDB();
+    notify('Упражнение добавлено');
+  });
+  document.getElementById('btnFinishWo').addEventListener('click', ()=>{
+    let vol = 0, lines = [];
+    w.exercises.forEach(ex=>{
+      const done = ex.sets.filter(s=>s.done);
+      if(done.length){
+        done.forEach(s=>{
+          vol += (Number(s.w)||0)*(Number(s.r)||0);
+          if(Number(s.w)>0) checkAndUpdatePR(ex.name, Number(s.w), Number(s.r), w.date);
+        });
+        lines.push(`${ex.name}: ${done.map(s=>`${s.w}кг×${s.r}`).join(', ')}`);
+      }
+    });
+    if(!lines.length){ notify('Сначала отметьте галочкой хотя бы один подход'); return; }
+    db.workoutHistory.push({date:w.date, title:w.title, volume:vol, summary:lines.join(' | ')});
+    saveDB();
+    notify(`Тренировка сохранена! Тоннаж: ${vol} кг`);
+  });
+
+  card.querySelectorAll('button[data-addset]').forEach(b=>{
+    b.addEventListener('click', ()=>{
+      const ei = Number(b.dataset.addset);
+      const sets = db.workouts[d].exercises[ei].sets;
+      const last = sets[sets.length-1] || {w:20,r:10,rpe:6,done:false};
+      sets.push({w:last.w, r:last.r, rpe:last.rpe, done:false});
+      saveDB();
+    });
+  });
+  card.querySelectorAll('button[data-delex]').forEach(b=>{
+    b.addEventListener('click', ()=>{
+      const ei = Number(b.dataset.delex);
+      db.workouts[d].exercises.splice(ei,1);
+      saveDB();
+      notify('Упражнение удалено');
+    });
+  });
+  card.querySelectorAll('input[data-f]').forEach(inp=>{
+    inp.addEventListener('change', ()=>{
+      const ei = Number(inp.dataset.ei), si = Number(inp.dataset.si), f = inp.dataset.f;
+      db.workouts[d].exercises[ei].sets[si][f] = Number(inp.value) || 0;
+      saveDB();
+    });
+  });
+  card.querySelectorAll('input[data-done-ei]').forEach(chk=>{
+    chk.addEventListener('change', ()=>{
+      const ei = Number(chk.dataset.doneEi), si = Number(chk.dataset.doneSi);
+      const ex = db.workouts[d].exercises[ei];
+      const s = ex.sets[si];
+      s.done = chk.checked;
+      if(chk.checked && Number(s.w)>0) checkAndUpdatePR(ex.name, Number(s.w), Number(s.r), db.workouts[d].date);
+      saveDB();
+    });
+  });
+  card.querySelectorAll('button[data-delset-ei]').forEach(b=>{
+    b.addEventListener('click', ()=>{
+      const ei = Number(b.dataset.delsetEi), si = Number(b.dataset.delsetSi);
+      db.workouts[d].exercises[ei].sets.splice(si,1);
+      saveDB();
+    });
+  });
+
+  const fbEl = document.getElementById('footballList');
+  fbEl.innerHTML = db.footballSessions.length ? db.footballSessions.slice().reverse().map(f=>`
+    <div class="ex-card">
+      <div class="row"><b>${esc(f.type)}</b><span class="pill">${esc(f.date)} · Load: ${f.dur*f.rpe} AU</span></div>
+      <div class="small muted">${f.dur} мин ${f.dist?'· '+esc(f.dist)+' км':''} · RPE ${f.rpe}/10 · Колено: <b>${esc(f.knee)}</b></div>
+      ${f.notes?`<div class="small" style="margin-top:4px">${esc(f.notes)}</div>`:''}
+    </div>
+  `).join('') : 'Пока нет записанных футбольных или беговых сессий на этой неделе.';
+
+  const whEl = document.getElementById('workoutHistoryList');
+  whEl.innerHTML = db.workoutHistory.length ? db.workoutHistory.slice().reverse().map((h, i, arr)=>{
+    const prev = arr[i+1];
+    const diff = prev ? h.volume - prev.volume : null;
+    return `<div class="ex-card">
+      <div class="row wrap">
+        <b>${esc(h.title)}</b>
+        <div>
+          <span class="pill ok">${esc(h.date)} · Тоннаж ${h.volume} кг</span>
+          ${diff!==null ? `<span class="pill ${diff>=0?'ok':'warn'}">${diff>=0?'+':''}${diff} кг к прошлой</span>` : ''}
+        </div>
+      </div>
+      <div class="small muted" style="margin-top:4px">${esc(h.summary)}</div>
+    </div>`;
+  }).join('') : 'Нажмите «Сохранить тренировку» после завершения занятия, чтобы зафиксировать её в истории и пересчитать PR.';
+}
+
+function switchNutTab(t){
+  ['menu','calc','shop'].forEach(k=>{
+    document.getElementById('sn-'+k).classList.toggle('active', k===t);
+    document.getElementById('nut-'+k+'-view').style.display = k===t ? 'block' : 'none';
+  });
+  if(t==='shop') renderShoppingList();
+  if(t==='calc') renderCalc();
+}
+
+function renderCalc(){
+  const sel = document.getElementById('calcProd');
+  if(!sel.options.length){
+    sel.innerHTML = FOOD_DB_100G.map((p,idx)=>`<option value="${idx}">${esc(p.name)} (${p.kcal} ккал / Б ${p.p}г)</option>`).join('');
+  }
+  let tk=0, tp=0, tf=0, tc=0;
+  const listEl = document.getElementById('calcItemsList');
+  listEl.innerHTML = db.calcItems.map((it, idx)=>{
+    tk+=it.kcal; tp+=it.p; tf+=it.f; tc+=it.c;
+    return `<div class="row" style="padding:6px 0;border-bottom:1px solid var(--line)">
+      <span><b>${esc(it.name)}</b> — ${it.g} г <span class="small muted">(${Math.round(it.kcal)} ккал · Б ${it.p.toFixed(1)}г · Ж ${it.f.toFixed(1)}г · У ${it.c.toFixed(1)}г)</span></span>
+      <button class="btn ghost" style="color:var(--red)" data-calcdel="${idx}">✕</button>
+    </div>`;
+  }).join('');
+  listEl.querySelectorAll('button[data-calcdel]').forEach(b=>{
+    b.addEventListener('click', ()=>{
+      db.calcItems.splice(Number(b.dataset.calcdel),1);
+      saveDB();
+    });
+  });
+  document.getElementById('calcTotalLine').textContent = `Итого порция: ${Math.round(tk)} ккал · Б ${tp.toFixed(1)} г · Ж ${tf.toFixed(1)} г · У ${tc.toFixed(1)} г`;
+}
+
+function renderNutrition(){
+  const order = [1,2,3,4,5,6,0];
+  const labels = {1:"Пн 30.11",2:"Вт 01.12",3:"Ср 02.12",4:"Чт 03.12",5:"Пт 04.12",6:"Сб 05.12",0:"Вс 06.12"};
+  const strip = document.getElementById('nutDayStrip');
+  strip.innerHTML = order.map(d=>{
+    const ms = db.meals[d];
+    const eaten = ms.filter(m=>m.eaten).length;
+    return `<button class="day-btn ${db.selectedNutDay===d?'active':''}" data-nday="${d}">
+      <b>${labels[d]}</b>
+      <small>${eaten}/4 приёма</small>
+    </button>`;
+  }).join('');
+  strip.querySelectorAll('button[data-nday]').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      db.selectedNutDay = Number(btn.dataset.nday);
+      saveDB();
+    });
+  });
+
+  const d = db.selectedNutDay;
+  const list = db.meals[d];
+  let totK=0, totP=0, totF=0, totC=0, eatenK=0, eatenP=0, eatenF=0, eatenC=0, eatenCount=0;
+  list.forEach(m=>{
+    totK+=m.kcal; totP+=m.p; totF+=m.f; totC+=m.c;
+    if(m.eaten){ eatenCount++; eatenK+=m.kcal; eatenP+=m.p; eatenF+=m.f; eatenC+=m.c; }
+  });
+  document.getElementById('nutDaySummary').textContent = `Съедено: ${Math.round(eatenK)}/${Math.round(totK)} ккал · Б ${Math.round(eatenP)}/${Math.round(totP)}г · Ж ${Math.round(eatenF)}г · У ${Math.round(eatenC)}г`;
+  document.getElementById('nutProgressBar').style.width = Math.min(100, Math.round(eatenCount/4*100))+'%';
+
+  const cont = document.getElementById('mealsContainer');
+  cont.innerHTML = list.map((m, idx)=>`
+    <div class="meal-card">
+      <div class="meal-head">
+        <img class="meal-img" src="${m.img}" alt="${esc(m.name)}" onerror="this.onerror=null;this.src='https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&cs=tinysrgb&w=600'">
+        <div style="flex:1;min-width:0">
+          <div class="row wrap">
+            <span class="pill">${esc(m.type)} · ⏱ ${esc(m.time)}</span>
+            <label class="row" style="margin:0;cursor:pointer;color:var(--lime2);font-weight:700">
+              <input type="checkbox" class="check" ${m.eaten?'checked':''} data-eaten-idx="${idx}"> Съедено
+            </label>
+          </div>
+          <div style="font-weight:800;font-size:15px;margin:5px 0">${esc(m.name)}</div>
+          <div class="small" style="color:#a7f3d0"><b>${Math.round(m.kcal)} ккал</b> · Белок <b>${Math.round(m.p)} г</b> · Жиры ${Math.round(m.f)} г · Углеводы ${Math.round(m.c)} г</div>
+        </div>
+      </div>
+      <div class="meal-body">
+        <div class="small muted"><b>Ингредиенты:</b> ${m.ingredients.map(i=>`${esc(i.n)} (${i.g} г)`).join(', ')}</div>
+        ${m.note ? `<div class="small" style="color:var(--lime2);margin-top:4px">📝 ${esc(m.note)}</div>` : ''}
+        <details>
+          <summary>Рецепт приготовления и настройка</summary>
+          <p class="small" style="margin:6px 0">${esc(m.recipe)}</p>
+          <div class="row wrap" style="margin-top:6px">
+            <button class="btn sm secondary" data-rep-idx="${idx}">↻ Заменить блюдо</button>
+            <button class="btn sm secondary" data-sc-idx="${idx}" data-sc-val="1.15">+15% порция</button>
+            <button class="btn sm secondary" data-sc-idx="${idx}" data-sc-val="0.85">-15% порция</button>
+            <button class="btn sm secondary" data-note-idx="${idx}">📝 Заметка</button>
+            <label class="btn sm secondary" style="margin:0;cursor:pointer">📷 Своё фото
+              <input type="file" accept="image/*" style="display:none" data-photo-idx="${idx}">
+            </label>
+          </div>
+        </details>
+      </div>
+    </div>
+  `).join('');
+
+  cont.querySelectorAll('input[data-eaten-idx]').forEach(chk=>{
+    chk.addEventListener('change', ()=>{
+      db.meals[d][Number(chk.dataset.eatenIdx)].eaten = chk.checked;
+      saveDB();
+    });
+  });
+  cont.querySelectorAll('button[data-rep-idx]').forEach(b=>{
+    b.addEventListener('click', ()=>{
+      const idx = Number(b.dataset.repIdx);
+      const cur = db.meals[d][idx];
+      const pool = ALT_MEALS_POOL.filter(x=>x.name !== cur.name);
+      const pick = pool[Math.floor(Math.random()*pool.length)];
+      db.meals[d][idx] = Object.assign({}, JSON.parse(JSON.stringify(pick)), {id:cur.id, type:cur.type, eaten:false});
+      saveDB();
+      notify('Блюдо заменено');
+    });
+  });
+  cont.querySelectorAll('button[data-sc-idx]').forEach(b=>{
+    b.addEventListener('click', ()=>{
+      const idx = Number(b.dataset.scIdx), factor = Number(b.dataset.scVal);
+      const m = db.meals[d][idx];
+      m.kcal = Math.round(m.kcal * factor);
+      m.p = Math.round(m.p * factor);
+      m.f = Math.round(m.f * factor);
+      m.c = Math.round(m.c * factor);
+      m.ingredients.forEach(i=> i.g = Math.round(i.g * factor));
+      saveDB();
+      notify(factor > 1 ? 'Порция увеличена на 15%' : 'Порция уменьшена на 15%');
+    });
+  });
+  cont.querySelectorAll('button[data-note-idx]').forEach(b=>{
+    b.addEventListener('click', ()=>{
+      const idx = Number(b.dataset.noteIdx);
+      const txt = prompt('Заметка к приёму пищи:', db.meals[d][idx].note || '');
+      if(txt !== null){ db.meals[d][idx].note = txt; saveDB(); }
+    });
+  });
+  cont.querySelectorAll('input[data-photo-idx]').forEach(inp=>{
+    inp.addEventListener('change', ev=>{
+      const f = ev.target.files[0];
+      if(!f) return;
+      const idx = Number(inp.dataset.photoIdx);
+      const r = new FileReader();
+      r.onload = ()=>{ db.meals[d][idx].img = r.result; saveDB(); notify('Фото блюда обновлено'); };
+      r.readAsDataURL(f);
+    });
+  });
+  renderCalc();
+}
+
+function renderShoppingList(){
+  const map = {};
+  Object.values(db.meals).forEach(dayMeals=>{
+    dayMeals.forEach(m=>{
+      m.ingredients.forEach(ing=>{
+        const key = ing.n.trim();
+        map[key] = (map[key]||0) + ing.g;
+      });
+    });
+  });
+  const rows = Object.entries(map).sort((a,b)=>a[0].localeCompare(b[0]));
+  document.getElementById('shoppingListContainer').innerHTML = rows.map(([k,v])=>`
+    <div class="row" style="padding:6px 0;border-bottom:1px solid var(--line)">
+      <span>${esc(k)}</span><b>${v >= 1000 ? (v/1000).toFixed(2)+' кг' : v+' г'}</b>
+    </div>
+  `).join('');
+}
+
+function renderCalendar(){
+  const monthNames = ['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
+  document.getElementById('calMonthLabel').textContent = `${monthNames[db.calMonth]} ${db.calYear}`;
+  const first = new Date(db.calYear, db.calMonth, 1);
+  const startOffset = (first.getDay() + 6) % 7;
+  const daysInMonth = new Date(db.calYear, db.calMonth+1, 0).getDate();
+  let cells = '';
+  for(let i=0;i<startOffset;i++) cells += `<div></div>`;
+  for(let day=1; day<=daysInMonth; day++){
+    const iso = `${db.calYear}-${String(db.calMonth+1).padStart(2,'0')}-${String(day).padStart(2,'0')}`;
+    const wMatch = Object.values(db.workouts).find(w=>w.date===iso);
+    const fMatch = db.footballSessions.filter(f=>f.date===iso);
+    const rMatch = db.recoveries.find(r=>r.date===iso);
+    let dots = '';
+    if(wMatch) dots += `<span class="dot" style="background:var(--lime)"></span>`;
+    if(fMatch.length) dots += `<span class="dot" style="background:var(--blue)"></span>`;
+    if(rMatch) dots += `<span class="dot" style="background:${rMatch.pain>0||rMatch.swell==='Да'?'var(--red)':'var(--emerald)'}"></span>`;
+    cells += `<div class="cal-cell ${db.calSelectedDate===iso?'selected':''}" data-cdate="${iso}">
+      <div class="row"><b>${day}</b><div>${dots}</div></div>
+      <div style="font-size:9px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${wMatch?esc(wMatch.type):''}</div>
+    </div>`;
+  }
+  const grid = document.getElementById('calendarGrid');
+  grid.innerHTML = cells;
+  grid.querySelectorAll('div[data-cdate]').forEach(el=>{
+    el.addEventListener('click', ()=>{
+      db.calSelectedDate = el.dataset.cdate;
+      renderCalendar();
+    });
+  });
+
+  const sel = db.calSelectedDate;
+  const wEntry = Object.entries(db.workouts).find(([k,v])=>v.date===sel);
+  const fList = db.footballSessions.filter(f=>f.date===sel);
+  const rItem = db.recoveries.find(r=>r.date===sel);
+  const wItem = db.weights.find(w=>w.date===sel);
+
+  document.getElementById('calDayDetail').innerHTML = `
+    <div class="row wrap">
+      <b>Детали даты: ${esc(sel)}</b>
+      ${wEntry ? `<button class="btn sm secondary" id="btnMoveWo" data-wkey="${wEntry[0]}">Перенести тренировку</button>` : ''}
+    </div>
+    <div class="small" style="margin-top:8px">
+      <div>🏋️ <b>Тренировка:</b> ${wEntry ? esc(wEntry[1].title) : 'Нет запланированной силовой'}</div>
+      <div>⚽ <b>Футбол / Бег:</b> ${fList.length ? fList.map(x=>`${esc(x.type)} (${x.dur} мин)`).join(', ') : 'Нет записей'}</div>
+      <div>♡ <b>Восстановление:</b> ${rItem ? `Сон ${rItem.sleep}ч, Боль колена ${rItem.pain}/10, Отёк: ${rItem.swell}` : 'Не отмечено'}</div>
+      <div>⚖️ <b>Вес:</b> ${wItem ? wItem.val+' кг' : 'Не измерялся'}</div>
+    </div>
+  `;
+  const moveBtn = document.getElementById('btnMoveWo');
+  if(moveBtn){
+    moveBtn.addEventListener('click', ()=>{
+      const wk = Number(moveBtn.dataset.wkey);
+      const nd = prompt('Новая дата (ГГГГ-ММ-ДД):', db.workouts[wk].date);
+      if(nd && /^\d{4}-\d{2}-\d{2}$/.test(nd)){
+        db.workouts[wk].date = nd;
+        db.calSelectedDate = nd;
+        saveDB();
+        notify('Тренировка перенесена на ' + nd);
+      }
+    });
+  }
+}
+
+function getRecoveryColor(r){
+  if(!r) return {label:'Зелёный · Хорошо', cls:'ok', short:'Зелёный'};
+  if(r.pain >= 3 || r.swell === 'Да' || r.stab === 'Нестабильность') return {label:'Красный · Стоп-сигнал', cls:'danger', short:'Красный'};
+  if(r.pain > 0 || r.stab === 'Лёгкая неуверенность' || r.sleep < 6.5 || r.fatigue >= 7) return {label:'Жёлтый · Умеренно', cls:'warn', short:'Жёлтый'};
+  return {label:'Зелёный · Хорошо', cls:'ok', short:'Зелёный'};
+}
+
+function renderProgress(){
+  const ws = db.weights;
+  const avg = ws.length ? (ws.reduce((a,b)=>a+b.val,0)/ws.length).toFixed(1) : '—';
+  document.getElementById('weightHistoryList').innerHTML = `Средний вес: <b>${avg} кг</b> · Записей: ${ws.length}<br>` +
+    ws.slice().reverse().map(x=>`${esc(x.date)}: <b>${x.val} кг</b>`).join(' · ');
+
+  const wc = document.getElementById('weightCanvas');
+  const wctx = wc.getContext('2d');
+  wctx.clearRect(0,0,wc.width,wc.height);
+  if(ws.length){
+    const vals = ws.map(x=>x.val);
+    const min = Number((Math.min(...vals) - 0.5).toFixed(2));
+    const max = Number((Math.max(...vals) + 0.5).toFixed(2));
+    const plotLeft = 58, plotRight = wc.width - 24, plotTop = 28, plotBottom = wc.height - 32;
+    const plotW = plotRight - plotLeft, plotH = plotBottom - plotTop;
+
+    wctx.save();
+    wctx.setLineDash([4,4]);
+    wctx.strokeStyle = 'rgba(150,168,156,0.25)';
+    wctx.lineWidth = 1;
+    wctx.font = '11px sans-serif';
+    wctx.fillStyle = '#96a89c';
+    for(let g=0; g<=2; g++){
+      const ratio = g / 2;
+      const y = plotTop + ratio * plotH;
+      wctx.beginPath(); wctx.moveTo(plotLeft, y); wctx.lineTo(plotRight, y); wctx.stroke();
+      const valLabel = (max - ratio*(max-min)).toFixed(2).replace('.',',');
+      wctx.fillText(valLabel, 8, y+4);
+    }
+    wctx.restore();
+
+    const pts = ws.map((x,i)=>({
+      x: ws.length === 1 ? plotLeft + plotW/2 : plotLeft + i*(plotW/(ws.length-1)),
+      y: plotBottom - ((x.val-min)/(max-min||1))*plotH,
+      val: x.val,
+      date: x.date
+    }));
+
+    wctx.strokeStyle = '#60a5fa';
+    wctx.lineWidth = 3;
+    wctx.beginPath();
+    pts.forEach((p,i)=>{
+      if(i===0) wctx.moveTo(p.x, p.y);
+      else{
+        const prev = pts[i-1];
+        const cx = (prev.x + p.x)/2;
+        wctx.bezierCurveTo(cx, prev.y, cx, p.y, p.x, p.y);
+      }
+    });
+    wctx.stroke();
+
+    pts.forEach((p,i)=>{
+      const isLast = i === pts.length - 1;
+      wctx.fillStyle = isLast ? '#3b82f6' : '#10b981';
+      wctx.beginPath(); wctx.arc(p.x, p.y, isLast ? 6 : 4, 0, Math.PI*2); wctx.fill();
+      wctx.fillStyle = '#96a89c';
+      wctx.font = '10px sans-serif';
+      wctx.fillText(p.date.slice(5), p.x-14, wc.height-10);
+    });
+  }
+
+  const lc = document.getElementById('loadCanvas');
+  const lctx = lc.getContext('2d');
+  lctx.clearRect(0,0,lc.width,lc.height);
+  const order = [1,2,3,4,5,6,0];
+  const vols = order.map(d=>{
+    let v=0; db.workouts[d].exercises.forEach(ex=>ex.sets.forEach(s=>{ if(s.done) v+=(Number(s.w)||0)*(Number(s.r)||0); }));
+    return {label:db.workouts[d].dayName.slice(0,2), v};
+  });
+  const maxV = Math.max(100, ...vols.map(x=>x.v));
+  vols.forEach((item, i)=>{
+    const bw = 54, gap = (lc.width-80)/7;
+    const x = 45 + i*gap;
+    const h = (item.v/maxV)*130;
+    lctx.fillStyle = item.v>0 ? '#10b981' : '#24342b';
+    lctx.fillRect(x, 165-h, bw, h);
+    lctx.fillStyle = '#96a89c'; lctx.font = '12px sans-serif';
+    lctx.fillText(item.label, x+16, 185);
+    if(item.v>0){ lctx.fillStyle='#d9ff9e'; lctx.fillText(item.v+'кг', x+4, 158-h); }
+  });
+
+  let totalMeals = 0, eatenMeals = 0;
+  Object.values(db.meals).forEach(dm=>dm.forEach(m=>{ totalMeals++; if(m.eaten) eatenMeals++; }));
+  const adh = Math.round(eatenMeals/totalMeals*100);
+  document.getElementById('analyticsSummary').innerHTML = `
+    <div>🏋️ Сохранённых силовых сессий: <b>${db.workoutHistory.length}</b></div>
+    <div>⚽ Футбольных / беговых сессий: <b>${db.footballSessions.length}</b></div>
+    <div>🍽 Соблюдение плана питания недели: <b>${adh}%</b> (${eatenMeals}/${totalMeals} приёмов)</div>
+    <div>💧 Гидратация сегодня: <b>${db.waterMl} / ${db.waterGoalMl} мл</b></div>
+    <div>♡ Записей контроля колена: <b>${db.recoveries.length}</b></div>
+  `;
+
+  document.getElementById('prTable').innerHTML = Object.entries(db.prs).map(([name, pr])=>`
+    <div class="ex-card">
+      <div class="row wrap"><b>${esc(name)}</b><span class="pill ok">PR: ${pr.weight} кг × ${pr.reps} (${esc(pr.date)})</span></div>
+      <div class="small muted">История: ${pr.history.map(h=>`${esc(h.date)}: ${h.weight}кг×${h.reps}`).join(' → ')}</div>
+    </div>
+  `).join('');
+
+  document.getElementById('progressPhotosGrid').innerHTML = db.progressPhotos.length ? db.progressPhotos.slice().reverse().map(ph=>`
+    <div class="photo-item">
+      <img src="${ph.img}" alt="Прогресс">
+      <div style="padding:6px;font-size:11px"><b>${esc(ph.date)}</b><div class="muted">${esc(ph.note)}</div></div>
+    </div>
+  `).join('') : '<div class="small muted">Добавляйте фото прогресса формы и реабилитации, чтобы визуально отслеживать изменения.</div>';
+}
+
+function renderRecovery(){
+  const last = db.recoveries[db.recoveries.length-1];
+  const st = getRecoveryColor(last);
+  const pill = document.getElementById('recStatusPill');
+  pill.className = 'pill ' + st.cls;
+  pill.textContent = 'Статус: ' + st.label;
+
+  document.getElementById('recoveryHistoryList').innerHTML = db.recoveries.slice().reverse().map(r=>{
+    const c = getRecoveryColor(r);
+    return `<div class="ex-card">
+      <div class="row"><b>${esc(r.date)}</b><span class="pill ${c.cls}">${c.label}</span></div>
+      <div class="small muted">Сон: ${r.sleep}ч · Энергия: ${r.energy}/10 · Усталость: ${r.fatigue}/10 · Крепатура: ${r.sore}/10 · Боль колена: <b>${r.pain}/10</b> · Отёк: ${esc(r.swell)} · ${esc(r.stab)}</div>
+      ${r.notes?`<div class="small" style="margin-top:4px">${esc(r.notes)}</div>`:''}
+    </div>`;
+  }).join('');
+}
+
+function buildWeeklyReportText(){
+  let eaten = 0, total = 0, kcalSum = 0, protSum = 0;
+  Object.values(db.meals).forEach(dm=>dm.forEach(m=>{
+    total++;
+    if(m.eaten){ eaten++; kcalSum+=m.kcal; protSum+=m.p; }
+  }));
+  const lastW = db.weights[db.weights.length-1];
+  const avgSleep = db.recoveries.length ? (db.recoveries.reduce((a,b)=>a+b.sleep,0)/db.recoveries.length).toFixed(1) : '—';
+  const maxPain = db.recoveries.length ? Math.max(...db.recoveries.map(r=>r.pain)) : 0;
+
+  return [
+    "MY FOOTBALL JOURNEY V3 PRO — ИТОГИ НЕДЕЛИ (30.11 – 06.12.2026)",
+    `1. Тренировки: силовых в истории — ${db.workoutHistory.length}, футбольных/беговых — ${db.footballSessions.length}.`,
+    `2. Вес: последний ${lastW?lastW.val+' кг':'—'} (записей: ${db.weights.length}).`,
+    `3. Питание: выполнено ${eaten}/${total} приёмов (${Math.round(eaten/total*100)}%). Среднее по отмеченным дням: ${Math.round(kcalSum/7)} ккал/день, белок ${Math.round(protSum/7)} г/день. Вода сегодня: ${db.waterMl}/${db.waterGoalMl} мл.`,
+    `4. Колено (ACL ~7 мес.): макс. боль за неделю ${maxPain}/10, средний сон ${avgSleep} ч.`,
+    "5. Рефлексия:",
+    `   • Главная победа: ${document.getElementById('revWin').value || '—'}`,
+    `   • Что улучшилось: ${document.getElementById('revImp').value || '—'}`,
+    `   • Сложности: ${document.getElementById('revChal').value || '—'}`,
+    `   • Что поняла: ${document.getElementById('revLearn').value || '—'}`,
+    `   • Что нужно улучшить: ${document.getElementById('revNeed').value || '—'}`,
+    `   • Цель на следующую неделю: ${document.getElementById('revGoal').value || '—'}`
+  ].join("\n");
+}
+
+function renderArchive(){
+  document.getElementById('archiveContainer').innerHTML = db.archive.map(a=>`
+    <div class="ex-card">
+      <div class="row"><b>${esc(a.label)}</b><span class="pill">${esc(a.created)}</span></div>
+      <details><summary>Открыть полный отчёт</summary><pre style="white-space:pre-wrap;font:inherit;font-size:12px;margin-top:6px">${esc(a.report)}</pre></details>
+    </div>
+  `).join('');
+}
+
+function exportBackup(){
+  const blob = new Blob([JSON.stringify(db, null, 2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `MY_FOOTBALL_JOURNEY_V3_PRO_backup_${new Date().toISOString().slice(0,10)}.json`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(a.href);
+  notify('Резервная копия JSON скачана');
+}
+
+function renderAll(){
+  const q = QUOTES[db.quoteIdx % QUOTES.length];
+  document.getElementById('quoteEn').textContent = `“${q.en}”`;
+  document.getElementById('quoteRu').textContent = `«${q.ru}»`;
+
+  const lastW = db.weights[db.weights.length-1];
+  document.getElementById('dashWeight').textContent = lastW ? `${lastW.val} кг` : '68.6 кг';
+  document.getElementById('dashWorkouts').textContent = `${db.workoutHistory.length} / 3`;
+
+  const lastR = db.recoveries[db.recoveries.length-1];
+  const st = getRecoveryColor(lastR);
+  document.getElementById('dashRecovery').textContent = st.short;
+  document.getElementById('dashKneeNote').textContent = lastR ? `Боль ${lastR.pain}/10 · Отёк: ${lastR.swell}` : 'Колено: спокойно';
+
+  const d = db.selectedNutDay;
+  const dayMeals = db.meals[d];
+  const eatenM = dayMeals.filter(m=>m.eaten);
+  const eKcal = eatenM.reduce((a,b)=>a+b.kcal,0);
+  const eProt = eatenM.reduce((a,b)=>a+b.p,0);
+  document.getElementById('dashNutrition').textContent = `${eatenM.length} / 4`;
+  document.getElementById('dashMacros').textContent = `${Math.round(eKcal)} ккал · ${Math.round(eProt)} г белка`;
+
+  const wPct = Math.min(100, Math.round((db.waterMl / db.waterGoalMl) * 100));
+  document.getElementById('waterLabel').textContent = `Выпито: ${db.waterMl} / ${db.waterGoalMl} мл (${wPct}%)`;
+  document.getElementById('waterBar').style.width = wPct + '%';
+
+  const tw = db.workouts[db.selectedTrainDay];
+  const doneSets = tw.exercises.reduce((a,ex)=>a+ex.sets.filter(s=>s.done).length,0);
+  const totSets = tw.exercises.reduce((a,ex)=>a+ex.sets.length,0);
+  document.getElementById('dashTodayWorkout').textContent = tw.title;
+  document.getElementById('dashTodayMeals').textContent = dayMeals.map(m=>(m.eaten?'✅ ':'⬜ ')+m.type).join(' · ');
+
+  const pct = Math.round(((eatenM.length/4)*0.4 + (totSets?doneSets/totSets:1)*0.4 + (wPct/100)*0.2)*100);
+  document.getElementById('dashDayPct').textContent = pct + '%';
+  document.getElementById('dashDayBar').style.width = pct + '%';
+
+  renderTraining();
+  renderNutrition();
+  renderCalendar();
+  renderProgress();
+  renderRecovery();
+  renderArchive();
+}
+
+// Event Bindings
+document.querySelectorAll('#mainNav button').forEach(btn=>{
+  btn.addEventListener('click', ()=> goPage(btn.dataset.page));
+});
+document.getElementById('btnNextQuote').addEventListener('click', ()=>{
+  db.quoteIdx = (db.quoteIdx + 1) % QUOTES.length;
+  saveDB();
+});
+document.getElementById('btnWaterPlus250').addEventListener('click', ()=>{ db.waterMl += 250; saveDB(); notify('+250 мл воды'); });
+document.getElementById('btnWaterPlus500').addEventListener('click', ()=>{ db.waterMl += 500; saveDB(); notify('+500 мл воды'); });
+document.getElementById('btnWaterMinus250').addEventListener('click', ()=>{ db.waterMl = Math.max(0, db.waterMl - 250); saveDB(); });
+document.getElementById('btnWaterReset').addEventListener('click', ()=>{ db.waterMl = 0; saveDB(); notify('Счётчик воды сброшен'); });
+
+document.getElementById('btnGoTrain').addEventListener('click', ()=> goPage('training'));
+document.getElementById('btnGoNut').addEventListener('click', ()=> goPage('nutrition'));
+document.getElementById('btnGoRec').addEventListener('click', ()=> goPage('recovery'));
+document.getElementById('btnGoProg').addEventListener('click', ()=> goPage('progress'));
+document.getElementById('btnGoRev').addEventListener('click', ()=> goPage('review'));
+document.getElementById('btnDashBackup').addEventListener('click', exportBackup);
+
+document.getElementById('st-gym').addEventListener('click', ()=> switchTrainTab('gym'));
+document.getElementById('st-football').addEventListener('click', ()=> switchTrainTab('football'));
+document.getElementById('st-history').addEventListener('click', ()=> switchTrainTab('history'));
+
+document.getElementById('t60').addEventListener('click', ()=> startTimer(60));
+document.getElementById('t90').addEventListener('click', ()=> startTimer(90));
+document.getElementById('t120').addEventListener('click', ()=> startTimer(120));
+document.getElementById('tStop').addEventListener('click', stopTimer);
+
+document.getElementById('btnSaveFb').addEventListener('click', ()=>{
+  db.footballSessions.push({
+    type: document.getElementById('fbType').value,
+    date: document.getElementById('fbDate').value || '2026-12-01',
+    dur: Number(document.getElementById('fbDur').value) || 30,
+    dist: document.getElementById('fbDist').value,
+    rpe: Number(document.getElementById('fbRpe').value) || 5,
+    knee: document.getElementById('fbKnee').value,
+    notes: document.getElementById('fbNotes').value
+  });
+  document.getElementById('fbNotes').value = '';
+  saveDB();
+  notify('Футбольная сессия сохранена');
+});
+
+document.getElementById('sn-menu').addEventListener('click', ()=> switchNutTab('menu'));
+document.getElementById('sn-calc').addEventListener('click', ()=> switchNutTab('calc'));
+document.getElementById('sn-shop').addEventListener('click', ()=> switchNutTab('shop'));
+
+document.getElementById('btnCalcAdd').addEventListener('click', ()=>{
+  const idx = Number(document.getElementById('calcProd').value);
+  const g = Number(document.getElementById('calcGrams').value) || 100;
+  const p = FOOD_DB_100G[idx];
+  const k = g / 100;
+  db.calcItems.push({name:p.name, g, kcal:p.kcal*k, p:p.p*k, f:p.f*k, c:p.c*k});
+  saveDB();
+});
+document.getElementById('btnCalcClear').addEventListener('click', ()=>{ db.calcItems = []; saveDB(); });
+
+document.getElementById('btnCopyShop').addEventListener('click', ()=>{
+  const map = {};
+  Object.values(db.meals).forEach(dm=>dm.forEach(m=>m.ingredients.forEach(i=>map[i.n]=(map[i.n]||0)+i.g)));
+  const txt = "СПИСОК ПОКУПОК (30.11–06.12):\n" + Object.entries(map).map(([k,v])=>`• ${k}: ${v} г`).join("\n");
+  navigator.clipboard?.writeText(txt).catch(()=>{});
+  notify('Список покупок скопирован');
+});
+
+document.getElementById('btnPrevMonth').addEventListener('click', ()=>{
+  db.calMonth--;
+  if(db.calMonth < 0){ db.calMonth = 11; db.calYear--; }
+  renderCalendar();
+});
+document.getElementById('btnNextMonth').addEventListener('click', ()=>{
+  db.calMonth++;
+  if(db.calMonth > 11){ db.calMonth = 0; db.calYear++; }
+  renderCalendar();
+});
+
+document.getElementById('btnSaveWeight').addEventListener('click', ()=>{
+  const val = Number(document.getElementById('wVal').value);
+  const date = document.getElementById('wDate').value || '2026-12-01';
+  if(!val || val < 35 || val > 150){ notify('Введите корректный вес в кг'); return; }
+  db.weights = db.weights.filter(x=>x.date!==date);
+  db.weights.push({date, val});
+  db.weights.sort((a,b)=>a.date.localeCompare(b.date));
+  document.getElementById('wVal').value = '';
+  saveDB();
+  notify(`Вес ${val} кг сохранён`);
+});
+
+document.getElementById('progressPhotoInput').addEventListener('change', ev=>{
+  const f = ev.target.files[0];
+  if(!f) return;
+  const r = new FileReader();
+  r.onload = ()=>{
+    const note = document.getElementById('progressPhotoNote').value || 'Фото прогресса';
+    db.progressPhotos.push({date:new Date().toISOString().slice(0,10), img:r.result, note});
+    document.getElementById('progressPhotoNote').value = '';
+    saveDB();
+    notify('Фото прогресса добавлено');
+  };
+  r.readAsDataURL(f);
+});
+
+document.getElementById('btnSaveRec').addEventListener('click', ()=>{
+  db.recoveries.push({
+    date: document.getElementById('recDate').value || '2026-12-01',
+    sleep: Number(document.getElementById('recSleep').value) || 8,
+    energy: Number(document.getElementById('recEnergy').value) || 7,
+    fatigue: Number(document.getElementById('recFatigue').value) || 3,
+    sore: Number(document.getElementById('recSore').value) || 3,
+    pain: Number(document.getElementById('recPain').value) || 0,
+    swell: document.getElementById('recSwell').value,
+    stab: document.getElementById('recStab').value,
+    notes: document.getElementById('recNotes').value
+  });
+  document.getElementById('recNotes').value = '';
+  saveDB();
+  notify('Самочувствие сохранено');
+});
+
+document.getElementById('btnGenReport').addEventListener('click', ()=>{
+  document.getElementById('weeklyReportText').value = buildWeeklyReportText();
+  notify('Сводка недели сформирована');
+});
+document.getElementById('btnCopyReport').addEventListener('click', ()=>{
+  const el = document.getElementById('weeklyReportText');
+  if(!el.value.trim()) el.value = buildWeeklyReportText();
+  el.select();
+  navigator.clipboard?.writeText(el.value).catch(()=>{});
+  notify('Отчёт скопирован');
+});
+document.getElementById('btnArchWeek').addEventListener('click', ()=>{
+  const el = document.getElementById('weeklyReportText');
+  if(!el.value.trim()) el.value = buildWeeklyReportText();
+  const label = prompt('Название недели для архива:', '30 ноября – 6 декабря 2026');
+  if(!label) return;
+  db.archive.unshift({id:Date.now(), label, created:new Date().toISOString().slice(0,10), report:el.value});
+  saveDB();
+  notify('Неделя добавлена в архив');
+});
+
+document.getElementById('btnExportJson').addEventListener('click', exportBackup);
+document.getElementById('importJsonInput').addEventListener('change', ev=>{
+  const f = ev.target.files[0];
+  if(!f) return;
+  const r = new FileReader();
+  r.onload = ()=>{
+    try{
+      const parsed = JSON.parse(r.result);
+      if(!parsed.workouts || !parsed.meals) throw new Error();
+      db = parsed;
+      saveDB();
+      notify('Резервная копия восстановлена');
+    }catch(e){ notify('Ошибка чтения JSON-файла'); }
+  };
+  r.readAsDataURL ? r.readAsText(f) : null;
+});
+document.getElementById('btnResetData').addEventListener('click', ()=>{
+  if(confirm('Сбросить все отметки к исходному плану 30.11–06.12.2026?')){
+    localStorage.removeItem(STORAGE_KEY);
+    db = createInitialState();
+    saveDB();
+    notify('Данные сброшены к стартовому плану');
+  }
+});
+
+
+// Service Worker for PWA standalone & offline cache control
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    const swCode = `
+      const CACHE_NAME = 'mfj-v3-pro-cache-v2';
+      self.addEventListener('install', event => {
+        self.skipWaiting();
+      });
+      self.addEventListener('activate', event => {
+        event.waitUntil(
+          caches.keys().then(keys => Promise.all(
+            keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k))
+          ))
+        );
+        self.clients.claim();
+      });
+      self.addEventListener('fetch', event => {
+        if (event.request.method !== 'GET') return;
+        event.respondWith(
+          fetch(event.request).then(res => {
+            const clone = res.clone();
+            caches.open(CACHE_NAME).then(c => c.put(event.request, clone)).catch(()=>{});
+            return res;
+          }).catch(() => caches.match(event.request))
+        );
+      });
+    `;
+    const swBlob = new Blob([swCode], {type: 'application/javascript'});
+    const swUrl = URL.createObjectURL(swBlob);
+    navigator.serviceWorker.register(swUrl).catch(()=>{});
+  });
+}
+
+renderAll();
+})();
+</script>
+</body>
+</html>
